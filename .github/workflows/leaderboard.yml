@@ -17,19 +17,21 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Existing predictions must not change
+      - name: Only new files under predictions/submissions/
         run: |
-          changed=$(git diff --name-only --diff-filter=MD \
-            "origin/${{ github.base_ref }}...HEAD" -- 'predictions/*/*.jsonl')
-          if [ -n "$changed" ]; then
-            echo "::error::Existing prediction files may not be changed or deleted: $changed"
+          bad=$(git diff --name-status --no-renames \
+            "origin/${{ github.base_ref }}...HEAD" -- predictions |
+            awk '$1 != "A" || $2 !~ /^predictions\/submissions\//')
+          if [ -n "$bad" ]; then
+            echo "::error::A submission may only add files under predictions/submissions/:"
+            echo "$bad"
             exit 1
           fi
       - run: pip install -e . datasets
       - name: Check the files
         run: python -m shams_eval.cli leaderboard --check-files
-      - name: Score
-        run: make asr diacritization g2p a2p
+      - name: Score the submissions
+        run: make submissions
       - name: Build the leaderboard
         run: make leaderboard
       - uses: actions/upload-artifact@v4

@@ -30,6 +30,7 @@
           "type": "Prompted zero-shot",
           "url": "https://ai.google.dev/gemini-api/docs/audio",
           "note": "",
+          "submitted": false,
           "footnote": "",
           "n": 1300,
           "scores": {
@@ -86,6 +87,7 @@
           "type": "Prompted zero-shot",
           "url": "https://platform.openai.com/docs/guides/audio",
           "note": "",
+          "submitted": false,
           "footnote": "",
           "n": 1300,
           "scores": {
@@ -142,6 +144,7 @@
           "type": "Fine-tuned",
           "url": "https://huggingface.co/CohereLabs/cohere-transcribe-arabic-07-2026",
           "note": "",
+          "submitted": false,
           "footnote": "",
           "n": 1300,
           "scores": {
@@ -198,6 +201,7 @@
           "type": "Base zero-shot",
           "url": "https://huggingface.co/facebook/seamless-m4t-v2-large",
           "note": "",
+          "submitted": false,
           "footnote": "",
           "n": 1300,
           "scores": {
@@ -254,6 +258,7 @@
           "type": "Fine-tuned",
           "url": "https://huggingface.co/Yusser/whisper-dialect-Mauritania_Algeria_Morocco_Yemen_UAE_Egypt_Palestine_Jordan-ft-first-stage",
           "note": "",
+          "submitted": false,
           "footnote": "",
           "n": 1300,
           "scores": {
@@ -310,6 +315,7 @@
           "type": "Fine-tuned",
           "url": "https://huggingface.co/HebArabNlpProject/WhisperLevantine",
           "note": "",
+          "submitted": false,
           "footnote": "",
           "n": 1300,
           "scores": {
@@ -366,6 +372,7 @@
           "type": "Base zero-shot",
           "url": "https://huggingface.co/openai/whisper-large-v3",
           "note": "",
+          "submitted": false,
           "footnote": "",
           "n": 1300,
           "scores": {
@@ -422,6 +429,7 @@
           "type": "Base zero-shot",
           "url": "https://huggingface.co/facebook/seamless-m4t-v2-large",
           "note": "",
+          "submitted": false,
           "footnote": "",
           "n": 1300,
           "scores": {
@@ -478,6 +486,7 @@
           "type": "Fine-tuned",
           "url": "https://huggingface.co/facebook/mms-1b-all",
           "note": "",
+          "submitted": false,
           "footnote": "",
           "n": 1300,
           "scores": {
@@ -557,6 +566,7 @@
           "type": "Fine-tuned",
           "url": "https://huggingface.co/guymorlan/levanti_arabic2diacritics",
           "note": "",
+          "submitted": false,
           "footnote": "Levanti produced the silver diacritization labels that the 780 expansion utterances were annotated from, so its score on those is not an independent measurement.",
           "n": 1300,
           "scores": {
@@ -594,6 +604,7 @@
           "type": "Prompted zero-shot",
           "url": "https://ai.google.dev/gemini-api/docs/models",
           "note": "",
+          "submitted": false,
           "footnote": "",
           "n": 1300,
           "scores": {
@@ -630,6 +641,7 @@
           "type": "Prompted zero-shot",
           "url": "https://platform.openai.com/docs/models",
           "note": "",
+          "submitted": false,
           "footnote": "",
           "n": 1300,
           "scores": {
@@ -666,6 +678,7 @@
           "type": "Prompted zero-shot",
           "url": "https://docs.claude.com/en/docs/about-claude/models",
           "note": "",
+          "submitted": false,
           "footnote": "",
           "n": 1300,
           "scores": {
@@ -702,6 +715,7 @@
           "type": "Fine-tuned",
           "url": "https://github.com/abjadai/catt",
           "note": "",
+          "submitted": false,
           "footnote": "",
           "n": 1300,
           "scores": {
@@ -738,6 +752,7 @@
           "type": "Task-trained",
           "url": "https://github.com/Barqawiz/Shakkala",
           "note": "",
+          "submitted": false,
           "footnote": "",
           "n": 1300,
           "scores": {
@@ -774,6 +789,7 @@
           "type": "Rule-based",
           "url": "https://github.com/linuxscout/mishkal",
           "note": "",
+          "submitted": false,
           "footnote": "",
           "n": 1300,
           "scores": {
@@ -833,6 +849,7 @@
           "type": "Prompted zero-shot",
           "url": "https://ai.google.dev/gemini-api/docs/models",
           "note": "",
+          "submitted": false,
           "footnote": "",
           "n": 1300,
           "scores": {
@@ -869,6 +886,7 @@
           "type": "Prompted zero-shot",
           "url": "https://docs.claude.com/en/docs/about-claude/models",
           "note": "",
+          "submitted": false,
           "footnote": "",
           "n": 1300,
           "scores": {
@@ -905,6 +923,7 @@
           "type": "Prompted zero-shot",
           "url": "https://platform.openai.com/docs/models",
           "note": "",
+          "submitted": false,
           "footnote": "",
           "n": 1300,
           "scores": {
@@ -941,6 +960,7 @@
           "type": "Fine-tuned",
           "url": "https://huggingface.co/guymorlan/levanti_arabic2diacritics",
           "note": "",
+          "submitted": false,
           "footnote": "Levanti produced the first-pass phonetic transcription that the 780 expansion utterances were corrected from, so its score on those is not an independent measurement.",
           "n": 1300,
           "scores": {
@@ -978,6 +998,7 @@
           "type": "Fine-tuned",
           "url": "https://huggingface.co/charsiu/g2p_multilingual_byT5_small_100",
           "note": "",
+          "submitted": false,
           "footnote": "",
           "n": 1300,
           "scores": {
@@ -1014,6 +1035,7 @@
           "type": "Prompted zero-shot",
           "url": "https://huggingface.co/inceptionai/Jais-2-8B-Chat",
           "note": "",
+          "submitted": false,
           "footnote": "",
           "n": 1300,
           "scores": {
@@ -1073,6 +1095,7 @@
           "type": "Prompted zero-shot oracle",
           "url": "",
           "note": "",
+          "submitted": false,
           "footnote": "Cascade: gold text is not an audio system. It passes the gold orthographic transcription through the same G2P module, and is the floor the two cascades are measured against rather than a system competing with them.",
           "n": 1300,
           "scores": {
@@ -1110,6 +1133,7 @@
           "type": "Prompted zero-shot cascade",
           "url": "",
           "note": "",
+          "submitted": false,
           "footnote": "",
           "n": 1300,
           "scores": {
@@ -1146,6 +1170,7 @@
           "type": "Prompted zero-shot",
           "url": "https://ai.google.dev/gemini-api/docs/models",
           "note": "",
+          "submitted": false,
           "footnote": "",
           "n": 1300,
           "scores": {
@@ -1182,6 +1207,7 @@
           "type": "Prompted zero-shot cascade",
           "url": "",
           "note": "",
+          "submitted": false,
           "footnote": "",
           "n": 1300,
           "scores": {
@@ -1218,6 +1244,7 @@
           "type": "Prompted zero-shot",
           "url": "https://platform.openai.com/docs/guides/audio",
           "note": "",
+          "submitted": false,
           "footnote": "",
           "n": 1300,
           "scores": {

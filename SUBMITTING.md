@@ -6,17 +6,19 @@ score yourself: the board shows only what the scorer computes.
 
 ## What to add
 
-For each task you want to enter, add these to `predictions/<task>/`, where
-`<task>` is `asr`, `diacritization`, `g2p` or `a2p`:
+For each task you want to enter, add these to `predictions/submissions/<task>/`,
+where `<task>` is `asr`, `diacritization`, `g2p` or `a2p`:
 
 ```
-predictions/asr/my-system.jsonl        the predictions
-predictions/asr/my-system.meta.json    the description of the system
+predictions/submissions/asr/my-system.jsonl        the predictions
+predictions/submissions/asr/my-system.meta.json    the description of the system
 ```
 
 The two files share one key (`my-system`). Use letters, digits, `-` and `.` in
-the key, and do not reuse the key of a system that is already in the folder.
-Add new files only. Do not change or delete an existing file.
+the key, and do not reuse the key of a released system of the same task (the
+files in `predictions/<task>/`). Add new files only. Do not change or delete an
+existing file. Submitted systems are listed on the board as "submitted" and are
+kept out of the paper's results and tables.
 
 ## The predictions file
 
@@ -24,11 +26,13 @@ JSON Lines, one record per utterance, in the format of the README section
 "Evaluating your own system". Each record has the `seg_id` and one hypothesis
 field: `prediction` for `asr`, `prediction_raw` for `diacritization`,
 `prediction_translit` for `g2p` and `a2p`. Cover all 1,300 utterances once.
-Score a file locally before you open the pull request:
+Score a file locally before you open the pull request. Give `--out` and
+`--no-tables`, so the paper's `results/` stay as they are:
 
 ```bash
 pip install -e . datasets
-shams-eval score asr predictions/asr/my-system.jsonl
+shams-eval score asr predictions/submissions/asr/my-system.jsonl \
+    --no-tables --out my-system.json
 ```
 
 An empty hypothesis counts as a full deletion. It is not dropped.
@@ -60,14 +64,17 @@ error.
 When a pull request touches `predictions/`, the workflow in
 `.github/workflows/leaderboard.yml`:
 
-1. fails if the pull request changes or deletes an existing predictions file;
+1. fails if the pull request changes or deletes an existing file under
+   `predictions/`, or adds a file outside `predictions/submissions/`;
 2. checks that every `.jsonl` line is valid JSON with a `seg_id` and a
    hypothesis field, and that every system has a valid `.meta.json`;
-3. scores every file against the pinned dataset revision;
+3. scores every submitted file against the pinned dataset revision, into
+   `results/submissions/<task>.json`;
 4. fails if a file misses released utterances, repeats a `seg_id` or has one the
    release does not have;
 5. rebuilds `leaderboard/` and attaches it to the run for the reviewer.
 
 Each failure names the file and the line. A maintainer then reads the pull
-request, merges it, and regenerates `results/` and `leaderboard/` with
-`make asr diacritization g2p a2p leaderboard`.
+request, merges it, and regenerates the scores and the board with
+`make submissions leaderboard` and commits `results/submissions/` and
+`leaderboard/`.

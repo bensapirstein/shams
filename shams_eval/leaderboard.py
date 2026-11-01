@@ -18,8 +18,14 @@ once (``--check-files`` runs the line and metadata checks alone, before scoring)
 * the results hold exactly the prediction files that exist, so a file added by a
   pull request is not shown from a stale results file;
 * every system has a name and a type: from ``report/names.py`` for the released
-  systems, from ``predictions/<task>/<key>.meta.json`` for a submitted one;
+  systems, from ``<key>.meta.json`` beside the file for a submitted one;
 * every result was scored against the same dataset revision.
+
+Released systems live in ``predictions/<task>/`` and are scored into
+``results/<task>.json``, which also feeds the paper's tables. Submitted systems
+live in ``predictions/submissions/<task>/`` and are scored into
+``results/submissions/<task>.json`` (``make submissions``), so they never reach
+the paper. The board shows both, and marks a submitted system as such.
 
 The scorer skips a malformed line without complaint. A leaderboard row has to
 mean "this file, in full", so the check lives here.
@@ -92,8 +98,12 @@ def _file_problems(path: Path, task) -> list[str]:
     return out
 
 
-def _meta(path: Path, key: str, task: str) -> tuple[dict | None, list[str]]:
-    """A system's name, type, url and note, and the problems found reading them."""
+def _meta(path: Path, key: str, task: str, submitted: bool = False
+          ) -> tuple[dict | None, list[str]]:
+    """A system's name, type, url and note, and the problems found reading them.
+
+    A released system may take them from ``report/names.py``; a submitted one
+    has to bring its own."""
     meta_path = path.with_name(f"{key}.meta.json")
     if meta_path.exists():
         try:
@@ -115,29 +125,32 @@ def _meta(path: Path, key: str, task: str) -> tuple[dict | None, list[str]]:
         return {"system": raw["name"].strip(), "type": TYPES[raw["type"]],
                 "url": raw["url"], "note": str(raw.get("note", "")).strip()}, []
 
-    known = names.info(key, task)
+    known = {} if submitted else names.info(key, task)
     if not known:
-        return None, [f"{key}.jsonl: no system is registered under this name and "
-                      f"{meta_path.name} is missing"]
+        return None, [f"{key}.jsonl: {meta_path.name} is missing"
+                      + ("" if submitted else " and no system is registered under this name")]
     return {"system": known["display"], "type": known["regime"],
             "url": known.get("url", ""), "note": ""}, []
 
 
-def _inspect(root: Path) -> tuple[dict[str, list[tuple[Path, dict | None]]], list[str]]:
+def _inspect(root: Path) -> tuple[dict[str, list[tuple[Path, dict | None, bool]]], list[str]]:
     """Every prediction file with its metadata, and the problems in the files alone.
 
-    Needs no results, so it can run before the scorer and give a clear message
-    for a file the scorer would reject with a traceback.
+    Each file comes with a flag that says whether it is a submission. Needs no
+    results, so it can run before the scorer and give a clear message for a file
+    the scorer would reject with a traceback.
     """
-    found: dict[str, list[tuple[Path, dict | None]]] = {}
+    found: dict[str, list[tuple[Path, dict | None, bool]]] = {}
     problems: list[str] = []
     for key, task in TASKS.items():
         found[key] = []
-        for f in sorted((root / "predictions" / key).glob("*.jsonl")):
-            problems += [f"predictions/{key}/{p}" for p in _file_problems(f, task)]
-            meta, meta_problems = _meta(f, f.stem, key)
-            problems += [f"predictions/{key}/{p}" for p in meta_problems]
-            found[key].append((f, meta))
+        for submitted, sub in ((False, Path(key)), (True, Path("submissions") / key)):
+            for f in sorted((root / "predictions" / sub).glob("*.jsonl")):
+                where = f"predictions/{sub}"
+                problems += [f"{where}/{p}" for p in _file_problems(f, task)]
+                meta, meta_problems = _meta(f, f.stem, key, submitted)
+                problems += [f"{where}/{p}" for p in meta_problems]
+                found[key].append((f, meta, submitted))
     return found, problems
 
 
@@ -153,33 +166,45 @@ def _load(root: Path) -> tuple[dict, list[str]]:
     found, problems = _inspect(root)
     tasks: dict[str, list[dict]] = {}
     for key in TASKS:
-        results_path = root / "results" / f"{key}.json"
-        if not results_path.exists():
-            problems.append(f"results/{key}.json is missing; run `make {key}`")
-            continue
-        results = json.loads(results_path.read_text(encoding="utf-8"))
-        scored = {r["provenance"]["file"]: r for r in results}
-        files = {f.name for f, _ in found[key]}
-        for name in sorted(files - set(scored)):
-            problems.append(f"predictions/{key}/{name} is not in results/{key}.json; "
-                            f"run `make {key}`")
-        for name in sorted(set(scored) - files):
-            problems.append(f"results/{key}.json scores {name}, which is not in "
-                            f"predictions/{key}/")
         rows = []
-        for f, meta in found[key]:
-            res = scored.get(f.name)
-            if res is None:
+        for submitted in (False, True):
+            group = [(f, m) for f, m, sub in found[key] if sub == submitted]
+            sub_dir = f"submissions/{key}" if submitted else key
+            res_rel = f"results/submissions/{key}.json" if submitted else f"results/{key}.json"
+            hint = "make submissions" if submitted else f"make {key}"
+            results_path = root / res_rel
+            if not results_path.exists():
+                if group or not submitted:
+                    problems.append(f"{res_rel} is missing; run `{hint}`")
                 continue
-            prov = res["provenance"]
-            for field, what in (("missing_from_predictions", "released utterances missing"),
-                                ("unknown_seg_ids", "seg_ids not in the release"),
-                                ("duplicate_seg_ids", "repeated seg_ids")):
-                if prov[field]:
-                    problems.append(f"predictions/{key}/{f.name}: {len(prov[field])} {what}"
-                                    f" (first: {prov[field][0]})")
-            if meta is not None:
-                rows.append({"key": f.stem, "result": res, "meta": meta})
+            results = json.loads(results_path.read_text(encoding="utf-8"))
+            scored = {r["provenance"]["file"]: r for r in results}
+            files = {f.name for f, _ in group}
+            for name in sorted(files - set(scored)):
+                problems.append(f"predictions/{sub_dir}/{name} is not in {res_rel}; "
+                                f"run `{hint}`")
+            for name in sorted(set(scored) - files):
+                problems.append(f"{res_rel} scores {name}, which is not in "
+                                f"predictions/{sub_dir}/")
+            for f, meta in group:
+                res = scored.get(f.name)
+                if res is None:
+                    continue
+                prov = res["provenance"]
+                for field, what in (("missing_from_predictions",
+                                     "released utterances missing"),
+                                    ("unknown_seg_ids", "seg_ids not in the release"),
+                                    ("duplicate_seg_ids", "repeated seg_ids")):
+                    if prov[field]:
+                        problems.append(f"predictions/{sub_dir}/{f.name}: "
+                                        f"{len(prov[field])} {what} (first: {prov[field][0]})")
+                if meta is not None:
+                    rows.append({"key": f.stem, "result": res, "meta": meta,
+                                 "submitted": submitted})
+        keys = [r["key"] for r in rows]
+        for k in sorted({k for k in keys if keys.count(k) > 1}):
+            problems.append(f"predictions/submissions/{key}/{k}.jsonl: the key is already "
+                            f"used by a released system of this task")
         tasks[key] = rows
     revisions = {row["result"]["provenance"]["dataset"]
                  for rows in tasks.values() for row in rows}
@@ -206,7 +231,9 @@ def _task_block(key: str, rows: list[dict]) -> dict:
                                          for v in varieties}}
                       for m in metrics} for n in norms}
         entries.append({"model_key": row["key"], **row["meta"],
-                        "footnote": names.footnote(row["key"], key),
+                        "submitted": row["submitted"],
+                        "footnote": ("" if row["submitted"]
+                                     else names.footnote(row["key"], key)),
                         "n": res["n"], "scores": scores})
     entries.sort(key=lambda e: (e["scores"][primary_norm][primary]["overall"], e["system"]))
     marked = [e for e in entries if e["footnote"]]
@@ -283,7 +310,8 @@ def _table(block: dict) -> str:
         if e.get("mark"):
             name += f"<sup>{e['mark']}</sup>"
         cells = [f"<td>{e['rank']}</td>", f"<td>{name}</td>",
-                 f"<td>{html.escape(e['type'])}</td>"]
+                 f"<td>{html.escape(e['type'])}"
+                 f"{' (submitted)' if e['submitted'] else ''}</td>"]
         for m in metrics:
             cls = " class=\"main\"" if m == primary else ""
             cells.append(f"<td{cls}>{_pct(e['scores'][norm][m]['overall'])}</td>")
