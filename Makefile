@@ -3,7 +3,7 @@ PY ?= python
 DATASET ?=                    # set to a local snapshot to score offline
 REF = $(if $(DATASET),--references file --dataset $(DATASET),)
 
-.PHONY: all asr diacritization g2p a2p examples iaa audio lint clean
+.PHONY: all asr diacritization g2p a2p examples iaa leaderboard audio lint clean
 
 all: asr diacritization g2p a2p examples iaa
 
@@ -24,6 +24,11 @@ examples:
 
 iaa:
 	$(PY) -m shams_eval.cli iaa
+
+# Not part of `all`: it publishes the scores, it is not a number in the paper.
+# Reads the committed results/*.json; run the task targets first to refresh them.
+leaderboard:
+	$(PY) -m shams_eval.cli leaderboard
 
 # Not part of `all`: this one reaches the network, needs ffmpeg, and needs the
 # Casablanca terms accepted. AUDIO overrides where the segments are written.

@@ -1,0 +1,1254 @@
+{
+  "generated_by": "shams-eval leaderboard (shams_eval/leaderboard.py); do not edit by hand",
+  "dataset": "hub:shams-nlp/shams@f2715626f12ec17048fdad76e74101bb0fd31bb8:test",
+  "tasks": {
+    "asr": {
+      "task": "asr",
+      "name": "ASR",
+      "metric": "wer",
+      "metrics": [
+        "wer",
+        "cer"
+      ],
+      "normalization": "neutral",
+      "normalizations": [
+        "neutral",
+        "strict"
+      ],
+      "lower_is_better": true,
+      "varieties": [
+        "Palestinian/Urban",
+        "Palestinian/Rural",
+        "Jordanian",
+        "Lebanese",
+        "Syrian"
+      ],
+      "entries": [
+        {
+          "model_key": "gemini-asr",
+          "system": "Gemini 3.5 Flash",
+          "type": "Prompted zero-shot",
+          "url": "https://ai.google.dev/gemini-api/docs/audio",
+          "note": "",
+          "footnote": "",
+          "n": 1300,
+          "scores": {
+            "neutral": {
+              "wer": {
+                "overall": 0.27596228364763625,
+                "subdialect": {
+                  "Palestinian/Urban": 0.2652160201829076,
+                  "Palestinian/Rural": 0.32041918069228326,
+                  "Jordanian": 0.20958083832335328,
+                  "Lebanese": 0.27154742096505824,
+                  "Syrian": 0.3154722036168788
+                }
+              },
+              "cer": {
+                "overall": 0.09622108160380867,
+                "subdialect": {
+                  "Palestinian/Urban": 0.09703040720763441,
+                  "Palestinian/Rural": 0.1031995803829006,
+                  "Jordanian": 0.07067419869826845,
+                  "Lebanese": 0.10148606811145511,
+                  "Syrian": 0.10932356046959439
+                }
+              }
+            },
+            "strict": {
+              "wer": {
+                "overall": 0.33027641436321364,
+                "subdialect": {
+                  "Palestinian/Urban": 0.3204036581520025,
+                  "Palestinian/Rural": 0.3496348046999047,
+                  "Jordanian": 0.26473369051370943,
+                  "Lebanese": 0.3324459234608985,
+                  "Syrian": 0.38780977896851976
+                }
+              },
+              "cer": {
+                "overall": 0.1112102953209849,
+                "subdialect": {
+                  "Palestinian/Urban": 0.11238219429790765,
+                  "Palestinian/Rural": 0.11237870443220561,
+                  "Jordanian": 0.08541078226697778,
+                  "Lebanese": 0.11597523219814242,
+                  "Syrian": 0.13019442201378967
+                }
+              }
+            }
+          },
+          "rank": 1
+        },
+        {
+          "model_key": "gpt-audio-asr",
+          "system": "GPT-Audio",
+          "type": "Prompted zero-shot",
+          "url": "https://platform.openai.com/docs/guides/audio",
+          "note": "",
+          "footnote": "",
+          "n": 1300,
+          "scores": {
+            "neutral": {
+              "wer": {
+                "overall": 0.3486179281839318,
+                "subdialect": {
+                  "Palestinian/Urban": 0.35919268369599494,
+                  "Palestinian/Rural": 0.41155922515084153,
+                  "Jordanian": 0.28710999054522535,
+                  "Lebanese": 0.33976705490848585,
+                  "Syrian": 0.34527796383121234
+                }
+              },
+              "cer": {
+                "overall": 0.14373031813335316,
+                "subdialect": {
+                  "Palestinian/Urban": 0.16151976764862783,
+                  "Palestinian/Rural": 0.16555205874639392,
+                  "Jordanian": 0.11224364484833599,
+                  "Lebanese": 0.1474922600619195,
+                  "Syrian": 0.13249270141002548
+                }
+              }
+            },
+            "strict": {
+              "wer": {
+                "overall": 0.40377163523637305,
+                "subdialect": {
+                  "Palestinian/Urban": 0.4140649637338379,
+                  "Palestinian/Rural": 0.44236265481105114,
+                  "Jordanian": 0.34257800189095494,
+                  "Lebanese": 0.40232945091514144,
+                  "Syrian": 0.4186202277294039
+                }
+              },
+              "cer": {
+                "overall": 0.16018249894616776,
+                "subdialect": {
+                  "Palestinian/Urban": 0.17823484085116473,
+                  "Palestinian/Rural": 0.17820613690007867,
+                  "Jordanian": 0.12777846002701707,
+                  "Lebanese": 0.16377708978328173,
+                  "Syrian": 0.15336356295422077
+                }
+              }
+            }
+          },
+          "rank": 2
+        },
+        {
+          "model_key": "cohere-transcribe-arabic",
+          "system": "Cohere Transcribe",
+          "type": "Fine-tuned",
+          "url": "https://huggingface.co/CohereLabs/cohere-transcribe-arabic-07-2026",
+          "note": "",
+          "footnote": "",
+          "n": 1300,
+          "scores": {
+            "neutral": {
+              "wer": {
+                "overall": 0.3550762076982692,
+                "subdialect": {
+                  "Palestinian/Urban": 0.35824660990223905,
+                  "Palestinian/Rural": 0.3315338202604001,
+                  "Jordanian": 0.27072171446580523,
+                  "Lebanese": 0.42462562396006653,
+                  "Syrian": 0.39618218352310786
+                }
+              },
+              "cer": {
+                "overall": 0.1684767784968633,
+                "subdialect": {
+                  "Palestinian/Urban": 0.1919862485922589,
+                  "Palestinian/Rural": 0.11650931025439287,
+                  "Jordanian": 0.12016455851651725,
+                  "Lebanese": 0.22835913312693498,
+                  "Syrian": 0.18187465059941613
+                }
+              }
+            },
+            "strict": {
+              "wer": {
+                "overall": 0.4116507362438646,
+                "subdialect": {
+                  "Palestinian/Urban": 0.41501103752759383,
+                  "Palestinian/Rural": 0.3759923785328676,
+                  "Jordanian": 0.33532934131736525,
+                  "Lebanese": 0.4801996672212978,
+                  "Syrian": 0.4578030810448761
+                }
+              },
+              "cer": {
+                "overall": 0.18442064023407473,
+                "subdialect": {
+                  "Palestinian/Urban": 0.20828640863019382,
+                  "Palestinian/Rural": 0.12929451875163914,
+                  "Jordanian": 0.13821687338818617,
+                  "Lebanese": 0.24260061919504644,
+                  "Syrian": 0.20001242313187154
+                }
+              }
+            }
+          },
+          "rank": 3
+        },
+        {
+          "model_key": "seamless-m4t-v2-large-arz",
+          "system": "Seamless-Egyptian",
+          "type": "Base zero-shot",
+          "url": "https://huggingface.co/facebook/seamless-m4t-v2-large",
+          "note": "",
+          "footnote": "",
+          "n": 1300,
+          "scores": {
+            "neutral": {
+              "wer": {
+                "overall": 0.3631490570911909,
+                "subdialect": {
+                  "Palestinian/Urban": 0.2910753705455692,
+                  "Palestinian/Rural": 0.4293426484598285,
+                  "Jordanian": 0.3179955877718248,
+                  "Lebanese": 0.3876871880199667,
+                  "Syrian": 0.3931681178834561
+                }
+              },
+              "cer": {
+                "overall": 0.1413127030176796,
+                "subdialect": {
+                  "Palestinian/Urban": 0.10769960286882817,
+                  "Palestinian/Rural": 0.16299501704694466,
+                  "Jordanian": 0.12802406975316222,
+                  "Lebanese": 0.14873065015479875,
+                  "Syrian": 0.1619976396049444
+                }
+              }
+            },
+            "strict": {
+              "wer": {
+                "overall": 0.40402996641694655,
+                "subdialect": {
+                  "Palestinian/Urban": 0.3358561967833491,
+                  "Palestinian/Rural": 0.45665290568434425,
+                  "Jordanian": 0.3611723920579893,
+                  "Lebanese": 0.43227953410981695,
+                  "Syrian": 0.43804420629604823
+                }
+              },
+              "cer": {
+                "overall": 0.15343797267475018,
+                "subdialect": {
+                  "Palestinian/Urban": 0.12097682413609152,
+                  "Palestinian/Rural": 0.17145292420666142,
+                  "Jordanian": 0.14030455606042,
+                  "Lebanese": 0.1608668730650155,
+                  "Syrian": 0.1762221255978632
+                }
+              }
+            }
+          },
+          "rank": 4
+        },
+        {
+          "model_key": "BYZÖ-whisper",
+          "system": "BYZÖ-Whisper",
+          "type": "Fine-tuned",
+          "url": "https://huggingface.co/Yusser/whisper-dialect-Mauritania_Algeria_Morocco_Yemen_UAE_Egypt_Palestine_Jordan-ft-first-stage",
+          "note": "",
+          "footnote": "",
+          "n": 1300,
+          "scores": {
+            "neutral": {
+              "wer": {
+                "overall": 0.37774476879359337,
+                "subdialect": {
+                  "Palestinian/Urban": 0.3919899085461999,
+                  "Palestinian/Rural": 0.20260400127024453,
+                  "Jordanian": 0.3438386385124488,
+                  "Lebanese": 0.5021630615640599,
+                  "Syrian": 0.4581379772270596
+                }
+              },
+              "cer": {
+                "overall": 0.11925661434699596,
+                "subdialect": {
+                  "Palestinian/Urban": 0.1136269337917136,
+                  "Palestinian/Rural": 0.05913978494623656,
+                  "Jordanian": 0.10297187768635638,
+                  "Lebanese": 0.16253869969040247,
+                  "Syrian": 0.15516491707559477
+                }
+              }
+            },
+            "strict": {
+              "wer": {
+                "overall": 0.4378713510720744,
+                "subdialect": {
+                  "Palestinian/Urban": 0.4824976348155156,
+                  "Palestinian/Rural": 0.23372499206097175,
+                  "Jordanian": 0.4251497005988024,
+                  "Lebanese": 0.5510815307820299,
+                  "Syrian": 0.5053583389149364
+                }
+              },
+              "cer": {
+                "overall": 0.13554762081876565,
+                "subdialect": {
+                  "Palestinian/Urban": 0.1362693379171359,
+                  "Palestinian/Rural": 0.06700760555992656,
+                  "Jordanian": 0.1243399238609849,
+                  "Lebanese": 0.17789473684210527,
+                  "Syrian": 0.16858189949686317
+                }
+              }
+            }
+          },
+          "rank": 5
+        },
+        {
+          "model_key": "hebarab-whisper-levantine",
+          "system": "Whisper-Levantine",
+          "type": "Fine-tuned",
+          "url": "https://huggingface.co/HebArabNlpProject/WhisperLevantine",
+          "note": "",
+          "footnote": "",
+          "n": 1300,
+          "scores": {
+            "neutral": {
+              "wer": {
+                "overall": 0.38917592353397057,
+                "subdialect": {
+                  "Palestinian/Urban": 0.35320088300220753,
+                  "Palestinian/Rural": 0.3489996824388695,
+                  "Jordanian": 0.30255278915852507,
+                  "Lebanese": 0.4465890183028286,
+                  "Syrian": 0.5040187541862022
+                }
+              },
+              "cer": {
+                "overall": 0.13682461752089067,
+                "subdialect": {
+                  "Palestinian/Urban": 0.11398257364708672,
+                  "Palestinian/Rural": 0.10503540519276161,
+                  "Jordanian": 0.10057718285644111,
+                  "Lebanese": 0.17523219814241486,
+                  "Syrian": 0.1890179514255544
+                }
+              }
+            },
+            "strict": {
+              "wer": {
+                "overall": 0.5396538362180315,
+                "subdialect": {
+                  "Palestinian/Urban": 0.5127719962157048,
+                  "Palestinian/Rural": 0.4906319466497301,
+                  "Jordanian": 0.4683265048849669,
+                  "Lebanese": 0.5873544093178037,
+                  "Syrian": 0.6476892163429336
+                }
+              },
+              "cer": {
+                "overall": 0.17629993305065833,
+                "subdialect": {
+                  "Palestinian/Urban": 0.15891174204255823,
+                  "Palestinian/Rural": 0.14280094413847363,
+                  "Jordanian": 0.14263784845879895,
+                  "Lebanese": 0.208359133126935,
+                  "Syrian": 0.22815081682092056
+                }
+              }
+            }
+          },
+          "rank": 6
+        },
+        {
+          "model_key": "whisper-large-v3",
+          "system": "Whisper v3",
+          "type": "Base zero-shot",
+          "url": "https://huggingface.co/openai/whisper-large-v3",
+          "note": "",
+          "footnote": "",
+          "n": 1300,
+          "scores": {
+            "neutral": {
+              "wer": {
+                "overall": 0.39337380521828985,
+                "subdialect": {
+                  "Palestinian/Urban": 0.2954903815830968,
+                  "Palestinian/Rural": 0.4537948555096856,
+                  "Jordanian": 0.3945792625275764,
+                  "Lebanese": 0.4565723793677205,
+                  "Syrian": 0.3687206965840589
+                }
+              },
+              "cer": {
+                "overall": 0.20599320588162365,
+                "subdialect": {
+                  "Palestinian/Urban": 0.10918143559954953,
+                  "Palestinian/Rural": 0.32035142932074484,
+                  "Jordanian": 0.18187400221048752,
+                  "Lebanese": 0.24037151702786377,
+                  "Syrian": 0.1890179514255544
+                }
+              }
+            },
+            "strict": {
+              "wer": {
+                "overall": 0.44639628003099974,
+                "subdialect": {
+                  "Palestinian/Urban": 0.36045411542100286,
+                  "Palestinian/Rural": 0.4855509685614481,
+                  "Jordanian": 0.450047273873306,
+                  "Lebanese": 0.5111480865224626,
+                  "Syrian": 0.4273275284661755
+                }
+              },
+              "cer": {
+                "overall": 0.22134196235959236,
+                "subdialect": {
+                  "Palestinian/Urban": 0.12743761484203664,
+                  "Palestinian/Rural": 0.33064516129032256,
+                  "Jordanian": 0.196856195505342,
+                  "Lebanese": 0.25529411764705884,
+                  "Syrian": 0.2069072613205789
+                }
+              }
+            }
+          },
+          "rank": 7
+        },
+        {
+          "model_key": "seamless-m4t-v2-large",
+          "system": "Seamless-MSA",
+          "type": "Base zero-shot",
+          "url": "https://huggingface.co/facebook/seamless-m4t-v2-large",
+          "note": "",
+          "footnote": "",
+          "n": 1300,
+          "scores": {
+            "neutral": {
+              "wer": {
+                "overall": 0.4039653836218032,
+                "subdialect": {
+                  "Palestinian/Urban": 0.3194575843582466,
+                  "Palestinian/Rural": 0.476341695776437,
+                  "Jordanian": 0.3469902300661834,
+                  "Lebanese": 0.4425956738768719,
+                  "Syrian": 0.4390488948425988
+                }
+              },
+              "cer": {
+                "overall": 0.17793647251357583,
+                "subdialect": {
+                  "Palestinian/Urban": 0.13295003260032007,
+                  "Palestinian/Rural": 0.19053238919485968,
+                  "Jordanian": 0.16633918703180645,
+                  "Lebanese": 0.19287925696594427,
+                  "Syrian": 0.20988881296974968
+                }
+              }
+            },
+            "strict": {
+              "wer": {
+                "overall": 0.4503358305347455,
+                "subdialect": {
+                  "Palestinian/Urban": 0.3680227057710501,
+                  "Palestinian/Rural": 0.5147665925690695,
+                  "Jordanian": 0.40497951465490073,
+                  "Lebanese": 0.4858569051580699,
+                  "Syrian": 0.4822505023442733
+                }
+              },
+              "cer": {
+                "overall": 0.19211981452552754,
+                "subdialect": {
+                  "Palestinian/Urban": 0.14747199336138936,
+                  "Palestinian/Rural": 0.2022029897718332,
+                  "Jordanian": 0.18218101436816897,
+                  "Lebanese": 0.20637770897832816,
+                  "Syrian": 0.22510714951239208
+                }
+              }
+            }
+          },
+          "rank": 8
+        },
+        {
+          "model_key": "mms-1b-all",
+          "system": "MMS-1B",
+          "type": "Fine-tuned",
+          "url": "https://huggingface.co/facebook/mms-1b-all",
+          "note": "",
+          "footnote": "",
+          "n": 1300,
+          "scores": {
+            "neutral": {
+              "wer": {
+                "overall": 0.7253939550503746,
+                "subdialect": {
+                  "Palestinian/Urban": 0.6754966887417219,
+                  "Palestinian/Rural": 0.7789774531597332,
+                  "Jordanian": 0.6823195713835487,
+                  "Lebanese": 0.7633943427620632,
+                  "Syrian": 0.7294038847957133
+                }
+              },
+              "cer": {
+                "overall": 0.2702769719060725,
+                "subdialect": {
+                  "Palestinian/Urban": 0.2382194297907652,
+                  "Palestinian/Rural": 0.292748492001049,
+                  "Jordanian": 0.2610217364607638,
+                  "Lebanese": 0.29003095975232196,
+                  "Syrian": 0.2721287036461892
+                }
+              }
+            },
+            "strict": {
+              "wer": {
+                "overall": 0.7427021441487988,
+                "subdialect": {
+                  "Palestinian/Urban": 0.696625670135604,
+                  "Palestinian/Rural": 0.7862813591616387,
+                  "Jordanian": 0.70154427986133,
+                  "Lebanese": 0.7823627287853577,
+                  "Syrian": 0.7494976557267247
+                }
+              },
+              "cer": {
+                "overall": 0.2812244290708919,
+                "subdialect": {
+                  "Palestinian/Urban": 0.2502519115642226,
+                  "Palestinian/Rural": 0.2999606608969316,
+                  "Jordanian": 0.27176716197961437,
+                  "Lebanese": 0.3002476780185758,
+                  "Syrian": 0.28641530529846576
+                }
+              }
+            }
+          },
+          "rank": 9
+        }
+      ]
+    },
+    "diacritization": {
+      "task": "diacritization",
+      "name": "Diacritization",
+      "metric": "der",
+      "metrics": [
+        "der"
+      ],
+      "normalization": "paper",
+      "normalizations": [
+        "paper",
+        "tanwin_included"
+      ],
+      "lower_is_better": true,
+      "varieties": [
+        "Palestinian/Urban",
+        "Palestinian/Rural",
+        "Jordanian",
+        "Lebanese",
+        "Syrian"
+      ],
+      "entries": [
+        {
+          "model_key": "levanti",
+          "system": "Levanti",
+          "type": "Fine-tuned",
+          "url": "https://huggingface.co/guymorlan/levanti_arabic2diacritics",
+          "note": "",
+          "footnote": "Levanti produced the silver diacritization labels that the 780 expansion utterances were annotated from, so its score on those is not an independent measurement.",
+          "n": 1300,
+          "scores": {
+            "paper": {
+              "der": {
+                "overall": 0.07812197248595233,
+                "subdialect": {
+                  "Palestinian/Urban": 0.07358207231142429,
+                  "Palestinian/Rural": 0.06469465648854962,
+                  "Jordanian": 0.07144988957201695,
+                  "Lebanese": 0.08754518164553085,
+                  "Syrian": 0.09316166646422933
+                }
+              }
+            },
+            "tanwin_included": {
+              "der": {
+                "overall": 0.07813408254214299,
+                "subdialect": {
+                  "Palestinian/Urban": 0.07358207231142429,
+                  "Palestinian/Rural": 0.06469465648854962,
+                  "Jordanian": 0.07150958037366442,
+                  "Lebanese": 0.08754518164553085,
+                  "Syrian": 0.09316166646422933
+                }
+              }
+            }
+          },
+          "rank": 1,
+          "mark": "*"
+        },
+        {
+          "model_key": "gemini-3.5-flash",
+          "system": "Gemini 3.5 Flash",
+          "type": "Prompted zero-shot",
+          "url": "https://ai.google.dev/gemini-api/docs/models",
+          "note": "",
+          "footnote": "",
+          "n": 1300,
+          "scores": {
+            "paper": {
+              "der": {
+                "overall": 0.11556626622747529,
+                "subdialect": {
+                  "Palestinian/Urban": 0.11291440452812752,
+                  "Palestinian/Rural": 0.1087150127226463,
+                  "Jordanian": 0.11329314152689071,
+                  "Lebanese": 0.12173007412853029,
+                  "Syrian": 0.12109802016275963
+                }
+              }
+            },
+            "tanwin_included": {
+              "der": {
+                "overall": 0.11557837628366596,
+                "subdialect": {
+                  "Palestinian/Urban": 0.11291440452812752,
+                  "Palestinian/Rural": 0.1087150127226463,
+                  "Jordanian": 0.11335283232853817,
+                  "Lebanese": 0.12173007412853029,
+                  "Syrian": 0.12109802016275963
+                }
+              }
+            }
+          },
+          "rank": 2
+        },
+        {
+          "model_key": "gpt-5.5",
+          "system": "GPT-5.5",
+          "type": "Prompted zero-shot",
+          "url": "https://platform.openai.com/docs/models",
+          "note": "",
+          "footnote": "",
+          "n": 1300,
+          "scores": {
+            "paper": {
+              "der": {
+                "overall": 0.15027368726990895,
+                "subdialect": {
+                  "Palestinian/Urban": 0.145893496592353,
+                  "Palestinian/Rural": 0.1443384223918575,
+                  "Jordanian": 0.14827195129230586,
+                  "Lebanese": 0.15726275807143295,
+                  "Syrian": 0.15565407506376777
+                }
+              }
+            },
+            "tanwin_included": {
+              "der": {
+                "overall": 0.1502857973260996,
+                "subdialect": {
+                  "Palestinian/Urban": 0.145893496592353,
+                  "Palestinian/Rural": 0.1443384223918575,
+                  "Jordanian": 0.14833164209395333,
+                  "Lebanese": 0.15726275807143295,
+                  "Syrian": 0.15565407506376777
+                }
+              }
+            }
+          },
+          "rank": 3
+        },
+        {
+          "model_key": "claude-opus-4-8",
+          "system": "Claude Opus 4.8",
+          "type": "Prompted zero-shot",
+          "url": "https://docs.claude.com/en/docs/about-claude/models",
+          "note": "",
+          "footnote": "",
+          "n": 1300,
+          "scores": {
+            "paper": {
+              "der": {
+                "overall": 0.18154185235419493,
+                "subdialect": {
+                  "Palestinian/Urban": 0.18430172115051405,
+                  "Palestinian/Rural": 0.17309160305343513,
+                  "Jordanian": 0.177997970512744,
+                  "Lebanese": 0.18366721803590028,
+                  "Syrian": 0.1882060002429248
+                }
+              }
+            },
+            "tanwin_included": {
+              "der": {
+                "overall": 0.18155396241038557,
+                "subdialect": {
+                  "Palestinian/Urban": 0.18430172115051405,
+                  "Palestinian/Rural": 0.17309160305343513,
+                  "Jordanian": 0.17805766131439146,
+                  "Lebanese": 0.18366721803590028,
+                  "Syrian": 0.1882060002429248
+                }
+              }
+            }
+          },
+          "rank": 4
+        },
+        {
+          "model_key": "catt",
+          "system": "CATT",
+          "type": "Fine-tuned",
+          "url": "https://github.com/abjadai/catt",
+          "note": "",
+          "footnote": "",
+          "n": 1300,
+          "scores": {
+            "paper": {
+              "der": {
+                "overall": 0.24444148420848671,
+                "subdialect": {
+                  "Palestinian/Urban": 0.2389395864618228,
+                  "Palestinian/Rural": 0.24847328244274808,
+                  "Jordanian": 0.23989733182116635,
+                  "Lebanese": 0.2539361636953991,
+                  "Syrian": 0.24158872828859468
+                }
+              }
+            },
+            "tanwin_included": {
+              "der": {
+                "overall": 0.2682498546793257,
+                "subdialect": {
+                  "Palestinian/Urban": 0.265334411458935,
+                  "Palestinian/Rural": 0.27048346055979644,
+                  "Jordanian": 0.2634751984719155,
+                  "Lebanese": 0.27997304417080193,
+                  "Syrian": 0.2624195311551075
+                }
+              }
+            }
+          },
+          "rank": 5
+        },
+        {
+          "model_key": "shakkala",
+          "system": "Shakkala",
+          "type": "Task-trained",
+          "url": "https://github.com/Barqawiz/Shakkala",
+          "note": "",
+          "footnote": "",
+          "n": 1300,
+          "scores": {
+            "paper": {
+              "der": {
+                "overall": 0.25578860685913585,
+                "subdialect": {
+                  "Palestinian/Urban": 0.24887374379115168,
+                  "Palestinian/Rural": 0.2600508905852417,
+                  "Jordanian": 0.25111920253089,
+                  "Lebanese": 0.2690069227470441,
+                  "Syrian": 0.2506376776387708
+                }
+              }
+            },
+            "tanwin_included": {
+              "der": {
+                "overall": 0.2789551443518698,
+                "subdialect": {
+                  "Palestinian/Urban": 0.2738246505717916,
+                  "Palestinian/Rural": 0.2812977099236641,
+                  "Jordanian": 0.2748761415865815,
+                  "Lebanese": 0.2952275929669791,
+                  "Syrian": 0.27013239402404954
+                }
+              }
+            }
+          },
+          "rank": 6
+        },
+        {
+          "model_key": "mishkal",
+          "system": "Mishkal",
+          "type": "Rule-based",
+          "url": "https://github.com/linuxscout/mishkal",
+          "note": "",
+          "footnote": "",
+          "n": 1300,
+          "scores": {
+            "paper": {
+              "der": {
+                "overall": 0.2740505715946522,
+                "subdialect": {
+                  "Palestinian/Urban": 0.2642370336144161,
+                  "Palestinian/Rural": 0.28072519083969466,
+                  "Jordanian": 0.26825046260371277,
+                  "Lebanese": 0.2858543159958341,
+                  "Syrian": 0.2721972549495931
+                }
+              }
+            },
+            "tanwin_included": {
+              "der": {
+                "overall": 0.28768649486533615,
+                "subdialect": {
+                  "Palestinian/Urban": 0.2769435139193716,
+                  "Palestinian/Rural": 0.29402035623409667,
+                  "Jordanian": 0.2832925446188742,
+                  "Lebanese": 0.3008638117993016,
+                  "Syrian": 0.28434349568808454
+                }
+              }
+            }
+          },
+          "rank": 7
+        }
+      ]
+    },
+    "g2p": {
+      "task": "g2p",
+      "name": "G2P",
+      "metric": "cer",
+      "metrics": [
+        "cer"
+      ],
+      "normalization": "neutral",
+      "normalizations": [
+        "neutral",
+        "strict"
+      ],
+      "lower_is_better": true,
+      "varieties": [
+        "Palestinian/Urban",
+        "Palestinian/Rural",
+        "Jordanian",
+        "Lebanese",
+        "Syrian"
+      ],
+      "entries": [
+        {
+          "model_key": "gemini-3.5-flash",
+          "system": "Gemini 3.5 Flash",
+          "type": "Prompted zero-shot",
+          "url": "https://ai.google.dev/gemini-api/docs/models",
+          "note": "",
+          "footnote": "",
+          "n": 1300,
+          "scores": {
+            "neutral": {
+              "cer": {
+                "overall": 0.1194351991931417,
+                "subdialect": {
+                  "Palestinian/Urban": 0.1214565238140689,
+                  "Palestinian/Rural": 0.11831292517006803,
+                  "Jordanian": 0.11585579278963948,
+                  "Lebanese": 0.12973760932944606,
+                  "Syrian": 0.11165194700923324
+                }
+              }
+            },
+            "strict": {
+              "cer": {
+                "overall": 0.12323546019198194,
+                "subdialect": {
+                  "Palestinian/Urban": 0.12484495754221925,
+                  "Palestinian/Rural": 0.13033781210901377,
+                  "Jordanian": 0.11816455063480956,
+                  "Lebanese": 0.13078005629272216,
+                  "Syrian": 0.11254955090571529
+                }
+              }
+            }
+          },
+          "rank": 1
+        },
+        {
+          "model_key": "claude-opus-4-8",
+          "system": "Claude Opus 4.8",
+          "type": "Prompted zero-shot",
+          "url": "https://docs.claude.com/en/docs/about-claude/models",
+          "note": "",
+          "footnote": "",
+          "n": 1300,
+          "scores": {
+            "neutral": {
+              "cer": {
+                "overall": 0.12016137165910237,
+                "subdialect": {
+                  "Palestinian/Urban": 0.11024148134007827,
+                  "Palestinian/Rural": 0.11945578231292517,
+                  "Jordanian": 0.11270563528176408,
+                  "Lebanese": 0.1362219764753192,
+                  "Syrian": 0.12269169008430349
+                }
+              }
+            },
+            "strict": {
+              "cer": {
+                "overall": 0.1271174477696217,
+                "subdialect": {
+                  "Palestinian/Urban": 0.11864325923098941,
+                  "Palestinian/Rural": 0.12886906380895394,
+                  "Jordanian": 0.11826452064380685,
+                  "Lebanese": 0.14213912344189786,
+                  "Syrian": 0.12830548446986803
+                }
+              }
+            }
+          },
+          "rank": 2
+        },
+        {
+          "model_key": "gpt-5.5",
+          "system": "GPT-5.5",
+          "type": "Prompted zero-shot",
+          "url": "https://platform.openai.com/docs/models",
+          "note": "",
+          "footnote": "",
+          "n": 1300,
+          "scores": {
+            "neutral": {
+              "cer": {
+                "overall": 0.1221280887544125,
+                "subdialect": {
+                  "Palestinian/Urban": 0.12202920683401737,
+                  "Palestinian/Rural": 0.1257687074829932,
+                  "Jordanian": 0.11875593779688984,
+                  "Lebanese": 0.13094400321705035,
+                  "Syrian": 0.11345845042151746
+                }
+              }
+            },
+            "strict": {
+              "cer": {
+                "overall": 0.12601839154634187,
+                "subdialect": {
+                  "Palestinian/Urban": 0.12536971663009255,
+                  "Palestinian/Rural": 0.13735516509818854,
+                  "Jordanian": 0.12136359092272318,
+                  "Lebanese": 0.13198632891033374,
+                  "Syrian": 0.11495810125947112
+                }
+              }
+            }
+          },
+          "rank": 3
+        },
+        {
+          "model_key": "levanti",
+          "system": "Levanti",
+          "type": "Fine-tuned",
+          "url": "https://huggingface.co/guymorlan/levanti_arabic2diacritics",
+          "note": "",
+          "footnote": "Levanti produced the first-pass phonetic transcription that the 780 expansion utterances were corrected from, so its score on those is not an independent measurement.",
+          "n": 1300,
+          "scores": {
+            "neutral": {
+              "cer": {
+                "overall": 0.18314674735249623,
+                "subdialect": {
+                  "Palestinian/Urban": 0.16178295313543953,
+                  "Palestinian/Rural": 0.17627210884353742,
+                  "Jordanian": 0.1721086054302715,
+                  "Lebanese": 0.20378003418116014,
+                  "Syrian": 0.20242874347651546
+                }
+              }
+            },
+            "strict": {
+              "cer": {
+                "overall": 0.22430830039525693,
+                "subdialect": {
+                  "Palestinian/Urban": 0.20188913271634387,
+                  "Palestinian/Rural": 0.21367567861611272,
+                  "Jordanian": 0.20928721383584925,
+                  "Lebanese": 0.24351628468033776,
+                  "Syrian": 0.2536002809975413
+                }
+              }
+            }
+          },
+          "rank": 4,
+          "mark": "*"
+        },
+        {
+          "model_key": "charsiu-byt5",
+          "system": "CharsiuG2P",
+          "type": "Fine-tuned",
+          "url": "https://huggingface.co/charsiu/g2p_multilingual_byT5_small_100",
+          "note": "",
+          "footnote": "",
+          "n": 1300,
+          "scores": {
+            "neutral": {
+              "cer": {
+                "overall": 0.3483106404437721,
+                "subdialect": {
+                  "Palestinian/Urban": 0.32323184117590914,
+                  "Palestinian/Rural": 0.3612517006802721,
+                  "Jordanian": 0.3400670033501675,
+                  "Lebanese": 0.3654368151201367,
+                  "Syrian": 0.35392412685668406
+                }
+              }
+            },
+            "strict": {
+              "cer": {
+                "overall": 0.37264055819956443,
+                "subdialect": {
+                  "Palestinian/Urban": 0.3486308558343669,
+                  "Palestinian/Rural": 0.3867159875972366,
+                  "Jordanian": 0.36269119264220734,
+                  "Lebanese": 0.38751507840772015,
+                  "Syrian": 0.38004917456972254
+                }
+              }
+            }
+          },
+          "rank": 5
+        },
+        {
+          "model_key": "jais-v2-8b",
+          "system": "JAIS v2 8B",
+          "type": "Prompted zero-shot",
+          "url": "https://huggingface.co/inceptionai/Jais-2-8B-Chat",
+          "note": "",
+          "footnote": "",
+          "n": 1300,
+          "scores": {
+            "neutral": {
+              "cer": {
+                "overall": 0.40829046898638427,
+                "subdialect": {
+                  "Palestinian/Urban": 0.41820177531736186,
+                  "Palestinian/Rural": 0.4303673469387755,
+                  "Jordanian": 0.36586829341467075,
+                  "Lebanese": 0.39072082034784356,
+                  "Syrian": 0.4376254516258531
+                }
+              }
+            },
+            "strict": {
+              "cer": {
+                "overall": 0.41638097926917805,
+                "subdialect": {
+                  "Palestinian/Urban": 0.42615208472474003,
+                  "Palestinian/Rural": 0.4415492574661372,
+                  "Jordanian": 0.3736878936319104,
+                  "Lebanese": 0.3960595094491355,
+                  "Syrian": 0.44603341863615836
+                }
+              }
+            }
+          },
+          "rank": 6
+        }
+      ]
+    },
+    "a2p": {
+      "task": "a2p",
+      "name": "A2P",
+      "metric": "cer_capped",
+      "metrics": [
+        "cer_capped"
+      ],
+      "normalization": "neutral",
+      "normalizations": [
+        "neutral",
+        "strict"
+      ],
+      "lower_is_better": true,
+      "varieties": [
+        "Palestinian/Urban",
+        "Palestinian/Rural",
+        "Jordanian",
+        "Lebanese",
+        "Syrian"
+      ],
+      "entries": [
+        {
+          "model_key": "cascade-oracle",
+          "system": "Cascade: gold text",
+          "type": "Prompted zero-shot oracle",
+          "url": "",
+          "note": "",
+          "footnote": "Cascade: gold text is not an audio system. It passes the gold orthographic transcription through the same G2P module, and is the floor the two cascades are measured against rather than a system competing with them.",
+          "n": 1300,
+          "scores": {
+            "neutral": {
+              "cer_capped": {
+                "overall": 0.13017878860898757,
+                "subdialect": {
+                  "Palestinian/Urban": 0.11436629954325,
+                  "Palestinian/Rural": 0.14923157122789754,
+                  "Jordanian": 0.12128649844232692,
+                  "Lebanese": 0.13888577581272366,
+                  "Syrian": 0.1261753555705951
+                }
+              }
+            },
+            "strict": {
+              "cer_capped": {
+                "overall": 0.13480202204227593,
+                "subdialect": {
+                  "Palestinian/Urban": 0.11781834067498471,
+                  "Palestinian/Rural": 0.16009935903037037,
+                  "Jordanian": 0.124520139562761,
+                  "Lebanese": 0.14232702460422922,
+                  "Syrian": 0.1289636183489629
+                }
+              }
+            }
+          },
+          "rank": 1,
+          "mark": "*"
+        },
+        {
+          "model_key": "cascade-gemini",
+          "system": "Cascade: Gemini ASR",
+          "type": "Prompted zero-shot cascade",
+          "url": "",
+          "note": "",
+          "footnote": "",
+          "n": 1300,
+          "scores": {
+            "neutral": {
+              "cer_capped": {
+                "overall": 0.18886448517891555,
+                "subdialect": {
+                  "Palestinian/Urban": 0.18736551546592617,
+                  "Palestinian/Rural": 0.2243268910720489,
+                  "Jordanian": 0.1630695114524528,
+                  "Lebanese": 0.18584146898573728,
+                  "Syrian": 0.19290774173058906
+                }
+              }
+            },
+            "strict": {
+              "cer_capped": {
+                "overall": 0.192969808739393,
+                "subdialect": {
+                  "Palestinian/Urban": 0.190587773836219,
+                  "Palestinian/Rural": 0.23274292262519844,
+                  "Jordanian": 0.1664372808900913,
+                  "Lebanese": 0.18924773939120795,
+                  "Syrian": 0.1953398286766722
+                }
+              }
+            }
+          },
+          "rank": 2
+        },
+        {
+          "model_key": "gemini-3.5-flash",
+          "system": "Direct: Gemini 3.5 Flash",
+          "type": "Prompted zero-shot",
+          "url": "https://ai.google.dev/gemini-api/docs/models",
+          "note": "",
+          "footnote": "",
+          "n": 1300,
+          "scores": {
+            "neutral": {
+              "cer_capped": {
+                "overall": 0.20479133546114248,
+                "subdialect": {
+                  "Palestinian/Urban": 0.21059456080869263,
+                  "Palestinian/Rural": 0.21016010654245937,
+                  "Jordanian": 0.17956405731979577,
+                  "Lebanese": 0.20776375453669027,
+                  "Syrian": 0.22415878263450517
+                }
+              }
+            },
+            "strict": {
+              "cer_capped": {
+                "overall": 0.21177821668398622,
+                "subdialect": {
+                  "Palestinian/Urban": 0.22008876819214696,
+                  "Palestinian/Rural": 0.21581719459920315,
+                  "Jordanian": 0.18518690041489894,
+                  "Lebanese": 0.21512241605718857,
+                  "Syrian": 0.23129931799143702
+                }
+              }
+            }
+          },
+          "rank": 3
+        },
+        {
+          "model_key": "cascade-gpt",
+          "system": "Cascade: GPT-Audio ASR",
+          "type": "Prompted zero-shot cascade",
+          "url": "",
+          "note": "",
+          "footnote": "",
+          "n": 1300,
+          "scores": {
+            "neutral": {
+              "cer_capped": {
+                "overall": 0.2327823576985535,
+                "subdialect": {
+                  "Palestinian/Urban": 0.2457480872062119,
+                  "Palestinian/Rural": 0.2747705818598724,
+                  "Jordanian": 0.21020182112449717,
+                  "Lebanese": 0.23138064368263928,
+                  "Syrian": 0.2073062788316048
+                }
+              }
+            },
+            "strict": {
+              "cer_capped": {
+                "overall": 0.23673688905715,
+                "subdialect": {
+                  "Palestinian/Urban": 0.2492505635350937,
+                  "Palestinian/Rural": 0.28201278775111405,
+                  "Jordanian": 0.21343419275510647,
+                  "Lebanese": 0.23469150012096887,
+                  "Syrian": 0.2101367023206006
+                }
+              }
+            }
+          },
+          "rank": 4
+        },
+        {
+          "model_key": "gpt-audio",
+          "system": "Direct: GPT-Audio",
+          "type": "Prompted zero-shot",
+          "url": "https://platform.openai.com/docs/guides/audio",
+          "note": "",
+          "footnote": "",
+          "n": 1300,
+          "scores": {
+            "neutral": {
+              "cer_capped": {
+                "overall": 0.24949544593589512,
+                "subdialect": {
+                  "Palestinian/Urban": 0.2717387811136089,
+                  "Palestinian/Rural": 0.2860631255243296,
+                  "Jordanian": 0.23377383047385472,
+                  "Lebanese": 0.23165858784289498,
+                  "Syrian": 0.2344197983021394
+                }
+              }
+            },
+            "strict": {
+              "cer_capped": {
+                "overall": 0.25444733569579314,
+                "subdialect": {
+                  "Palestinian/Urban": 0.27797970916507125,
+                  "Palestinian/Rural": 0.2909243798113305,
+                  "Jordanian": 0.23798497456491913,
+                  "Lebanese": 0.23654210677177392,
+                  "Syrian": 0.23924267645829053
+                }
+              }
+            }
+          },
+          "rank": 5
+        }
+      ]
+    }
+  }
+}

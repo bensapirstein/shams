@@ -3,6 +3,7 @@
     shams-eval score asr                     # every ASR prediction file
     shams-eval score asr predictions/asr/gemini-asr.jsonl
     shams-eval iaa
+    shams-eval leaderboard                   # results/*.json -> leaderboard/
     shams-eval tables results/asr.json
     shams-eval examples                      # the qualitative tables, from the release
     shams-eval examples --verify ../paper/tables
@@ -33,6 +34,7 @@ ROOT = Path(__file__).resolve().parents[1]
 PREDICTIONS = ROOT / "predictions"
 RESULTS = ROOT / "results"
 IAA_DIR = ROOT / "iaa"
+LEADERBOARD = ROOT / "leaderboard"
 
 
 def _dataset(args) -> ds_mod.Dataset:
@@ -114,6 +116,20 @@ def cmd_iaa(args) -> None:
     (RESULTS / "tables" / "iaa.tex").write_text(tex, encoding="utf-8")
     print(f"\nwrote {out}, {out.parent / 'iaa.json'}, "
           f"{RESULTS / 'tables' / 'iaa.tex'}", file=sys.stderr)
+
+
+def cmd_leaderboard(args) -> None:
+    from . import leaderboard
+
+    try:
+        if args.check_files:
+            leaderboard.check_files(ROOT)
+            return
+        paths = leaderboard.write(ROOT, args.out_dir)
+    except leaderboard.LeaderboardError as exc:
+        sys.exit(f"leaderboard not built:\n{exc}")
+    for p in paths:
+        print(f"wrote {p}", file=sys.stderr)
 
 
 def cmd_examples(args) -> None:
@@ -234,6 +250,13 @@ def main(argv=None) -> None:
     i.add_argument("--bootstrap", type=int, default=iaa_mod.DEFAULT_BOOTSTRAP)
     i.add_argument("--permutations", type=int, default=iaa_mod.DEFAULT_PERMUTATIONS)
     i.set_defaults(func=cmd_iaa)
+
+    lb = sub.add_parser("leaderboard", help="build the leaderboard from results/*.json")
+    lb.add_argument("--out-dir", type=Path, default=LEADERBOARD)
+    lb.add_argument("--check-files", action="store_true",
+                    help="only check the prediction files and their metadata; no results "
+                         "needed, nothing written")
+    lb.set_defaults(func=cmd_leaderboard)
 
     e = sub.add_parser("examples", help="fill the qualitative tables from the release")
     _add_reference_args(e)
