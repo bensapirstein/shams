@@ -1,0 +1,38 @@
+name: leaderboard
+
+on:
+  pull_request:
+    paths: ["predictions/**"]
+
+permissions:
+  contents: read
+
+jobs:
+  score:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Existing predictions must not change
+        run: |
+          changed=$(git diff --name-only --diff-filter=MD \
+            "origin/${{ github.base_ref }}...HEAD" -- 'predictions/*/*.jsonl')
+          if [ -n "$changed" ]; then
+            echo "::error::Existing prediction files may not be changed or deleted: $changed"
+            exit 1
+          fi
+      - run: pip install -e . datasets
+      - name: Check the files
+        run: python -m shams_eval.cli leaderboard --check-files
+      - name: Score
+        run: make asr diacritization g2p a2p
+      - name: Build the leaderboard
+        run: make leaderboard
+      - uses: actions/upload-artifact@v4
+        with:
+          name: leaderboard
+          path: leaderboard/
