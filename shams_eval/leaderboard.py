@@ -6,8 +6,10 @@ Nothing is scored here. The scorer (``shams-eval score``) writes
 ``results/<task>.json``; this module reads those files and lays them out, so a
 number on the page is a number in the results file. Per task it prints the
 primary metric overall, any further metric the task has, and the primary metric
-per variety, under the task's primary normalization, best system first. The JSON
-carries every normalization and metric the results hold.
+per variety, under the task's primary normalization, best system first. A system
+the paper footnotes (``report/names.FOOTNOTES``) keeps its place by score but
+takes no rank, as it takes no bold in the paper's tables. The JSON carries every
+normalization and metric the results hold.
 
 Before it writes anything it checks the inputs and reports every problem at
 once (``--check-files`` runs the line and metadata checks alone, before scoring):
@@ -240,8 +242,12 @@ def _task_block(key: str, rows: list[dict]) -> dict:
     if len(marked) > len(MARKS):
         raise LeaderboardError(f"{key}: {len(marked)} systems need a footnote and only "
                                f"{len(MARKS)} marks are defined")
-    for rank, e in enumerate(entries, 1):
-        e["rank"] = rank
+    # A footnoted system is not what the rest of the table is: the paper leaves
+    # it out of the best-per-row comparison, so the board leaves it out of the
+    # rank. It keeps its place by score, with no rank number.
+    ranks = iter(range(1, len(entries) + 1))
+    for e in entries:
+        e["rank"] = None if e["footnote"] else next(ranks)
     for e, mark in zip(marked, MARKS, strict=False):
         e["mark"] = mark
     return {"task": key, "name": names.TASK[key], "metric": primary,
@@ -309,7 +315,8 @@ def _table(block: dict) -> str:
             name = f"<a href=\"{html.escape(e['url'], quote=True)}\">{name}</a>"
         if e.get("mark"):
             name += f"<sup>{e['mark']}</sup>"
-        cells = [f"<td>{e['rank']}</td>", f"<td>{name}</td>",
+        rank = "&ndash;" if e["rank"] is None else e["rank"]
+        cells = [f"<td>{rank}</td>", f"<td>{name}</td>",
                  f"<td>{html.escape(e['type'])}"
                  f"{' (submitted)' if e['submitted'] else ''}</td>"]
         for m in metrics:
@@ -333,7 +340,8 @@ def _section(block: dict) -> str:
                 f"normalization; {n:,} utterances per system.")
     if others:
         sentence = sentence[:-1] + f"; {others} is shown beside it."
-    notes = "".join(f"<li><sup>{e['mark']}</sup> {html.escape(e['footnote'])}</li>"
+    notes = "".join(f"<li><sup>{e['mark']}</sup> Not ranked. "
+                    f"{html.escape(e['footnote'])}</li>"
                     for e in block["entries"] if e.get("mark"))
     notes += "".join(f"<li>{html.escape(e['system'])}: {html.escape(e['note'])}</li>"
                      for e in block["entries"] if e["note"])
