@@ -21,6 +21,7 @@ once (``--check-files`` runs the line and metadata checks alone, before scoring)
   pull request is not shown from a stale results file;
 * every system has a name and a type: from ``report/names.py`` for the released
   systems, from ``<key>.meta.json`` beside the file for a submitted one;
+* a submitted system's key uses letters, digits, ``-`` and ``.`` only;
 * every result was scored against the same dataset revision.
 
 Released systems live in ``predictions/<task>/`` and are scored into
@@ -36,6 +37,7 @@ from __future__ import annotations
 
 import html
 import json
+import re
 from pathlib import Path
 
 from .report import names
@@ -53,6 +55,10 @@ TYPES = {
     "rule-based": "Rule-based",
 }
 REQUIRED_META = ("name", "type", "url")
+
+#: The key rule of SUBMITTING.md: a submitted system's key (its file name
+#: without ``.jsonl``) uses letters, digits, ``-`` and ``.`` only.
+SUBMISSION_KEY = re.compile(r"[A-Za-z0-9.-]+")
 OPTIONAL_META = ("note",)
 
 #: Metric names for the page where ``report/names.METRIC`` is too short: A2P's
@@ -149,6 +155,9 @@ def _inspect(root: Path) -> tuple[dict[str, list[tuple[Path, dict | None, bool]]
         for submitted, sub in ((False, Path(key)), (True, Path("submissions") / key)):
             for f in sorted((root / "predictions" / sub).glob("*.jsonl")):
                 where = f"predictions/{sub}"
+                if submitted and not SUBMISSION_KEY.fullmatch(f.stem):
+                    problems.append(f"{where}/{f.name}: the key \"{f.stem}\" may use "
+                                    "letters, digits, - and . only")
                 problems += [f"{where}/{p}" for p in _file_problems(f, task)]
                 meta, meta_problems = _meta(f, f.stem, key, submitted)
                 problems += [f"{where}/{p}" for p in meta_problems]

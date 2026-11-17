@@ -64,10 +64,12 @@ error.
 When a pull request touches `predictions/`, the workflow in
 `.github/workflows/leaderboard.yml`:
 
-1. fails if the pull request changes or deletes an existing file under
-   `predictions/`, or adds a file outside `predictions/submissions/`;
-2. checks that every `.jsonl` line is valid JSON with a `seg_id` and a
-   hypothesis field, and that every system has a valid `.meta.json`;
+1. fails if the pull request does more than add files under
+   `predictions/submissions/`: if it changes or deletes any existing file, or
+   adds a file anywhere else;
+2. checks that every key follows the rule above, that every `.jsonl` line is
+   valid JSON with a `seg_id` and a hypothesis field, and that every system has
+   a valid `.meta.json`;
 3. scores every submitted file against the pinned dataset revision, into
    `results/submissions/<task>.json`;
 4. fails if a file misses released utterances, repeats a `seg_id` or has one the
