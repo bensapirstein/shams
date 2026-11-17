@@ -64,19 +64,21 @@ error.
 When a pull request touches `predictions/`, the workflow in
 `.github/workflows/leaderboard.yml`:
 
-1. fails if the pull request does more than add files under
-   `predictions/submissions/`: if it changes or deletes any existing file, or
-   adds a file anywhere else;
+1. fails if the pull request does more than add files in a task folder under
+   `predictions/submissions/`: if it changes or deletes any existing file, adds
+   a file anywhere else, or adds a symbolic link;
 2. checks that every key follows the rule above, that every `.jsonl` line is
-   valid JSON with a `seg_id` and a hypothesis field, and that every system has
-   a valid `.meta.json`;
+   valid JSON with a `seg_id` and a hypothesis field, that every system has a
+   valid `.meta.json`, and that nothing else is in `predictions/submissions/`;
 3. scores every submitted file against the pinned dataset revision, into
    `results/submissions/<task>.json`;
 4. fails if a file misses released utterances, repeats a `seg_id` or has one the
    release does not have;
 5. rebuilds `leaderboard/` and attaches it to the run for the reviewer.
 
-Each failure names the file and the line. A maintainer then reads the pull
-request, merges it, and regenerates the scores and the board with
+Each failure names the file and the line. The workflow runs from the pull
+request's own copy, so these checks catch mistakes, not a pull request that
+rewrites them: a maintainer reads every pull request in full before merging it.
+After the merge, the maintainer regenerates the scores and the board with
 `make submissions leaderboard` and commits `results/submissions/` and
 `leaderboard/`.

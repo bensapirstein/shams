@@ -19,12 +19,16 @@ jobs:
           python-version: "3.12"
       # Runs before anything from the pull request is installed or run. Every
       # path of the pull request is checked, not only those under predictions/:
-      # a change to the code would otherwise be run by the steps below.
+      # a change to the code would otherwise be run by the steps below. Each
+      # line of --raw is ":old-mode new-mode old-blob new-blob status<TAB>path";
+      # only a new regular file (mode 100644) under predictions/submissions/ passes.
       - name: Only new files under predictions/submissions/
         run: |
-          bad=$(git diff --name-status --no-renames \
+          bad=$(git diff --raw --no-renames \
             "origin/${{ github.base_ref }}...HEAD" |
-            awk -F '\t' '$1 != "A" || $2 !~ /^predictions\/submissions\//')
+            awk -F '\t' '{ n = split($1, f, " ") }
+              f[2] != "100644" || f[n] != "A" ||
+              $2 !~ /^predictions\/submissions\/[^\/]+\/[^\/]+$/')
           if [ -n "$bad" ]; then
             echo "::error::A submission may only add files under predictions/submissions/:"
             echo "$bad"

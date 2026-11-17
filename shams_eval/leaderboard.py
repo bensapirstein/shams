@@ -124,6 +124,11 @@ def _meta(path: Path, key: str, task: str, submitted: bool = False
                     if not str(raw.get(f, "")).strip()]
         unknown = sorted(set(raw) - set(REQUIRED_META) - set(OPTIONAL_META))
         problems += [f"{meta_path.name}: unknown field \"{f}\"" for f in unknown]
+        problems += [f"{meta_path.name}: \"{f}\" must be a string"
+                     for f in (*REQUIRED_META, *OPTIONAL_META)
+                     if f in raw and not isinstance(raw[f], str)]
+        if problems:
+            return None, problems
         if raw.get("type") and raw["type"] not in TYPES:
             problems.append(f"{meta_path.name}: \"type\" must be one of {sorted(TYPES)}")
         if raw.get("url") and not str(raw["url"]).startswith("https://"):
@@ -162,7 +167,34 @@ def _inspect(root: Path) -> tuple[dict[str, list[tuple[Path, dict | None, bool]]
                 meta, meta_problems = _meta(f, f.stem, key, submitted)
                 problems += [f"{where}/{p}" for p in meta_problems]
                 found[key].append((f, meta, submitted))
-    return found, problems
+    return found, problems + _stray_submission_files(root)
+
+
+def _stray_submission_files(root: Path) -> list[str]:
+    """Paths under ``predictions/submissions/`` that are not a submission's two files.
+
+    A submission adds ``<task>/<key>.jsonl`` and ``<task>/<key>.meta.json``, both
+    regular files. Anything else there is reported, so it is not merged unseen."""
+    base = root / "predictions" / "submissions"
+    if not base.is_dir():
+        return []
+    problems = []
+    for path in sorted(base.rglob("*")):
+        rel = path.relative_to(root).as_posix()
+        parts = path.relative_to(base).parts
+        if path.is_symlink():
+            problems.append(f"{rel}: a symbolic link; add the file itself")
+        elif path.is_dir():
+            if len(parts) > 1 or parts[0] not in TASKS:
+                problems.append(f"{rel}: not a task folder ({', '.join(TASKS)})")
+        elif len(parts) != 2 or parts[0] not in TASKS:
+            problems.append(f"{rel}: a submission's files go in <task>/")
+        elif path.name.endswith(".meta.json"):
+            if not path.with_name(path.name[:-len(".meta.json")] + ".jsonl").exists():
+                problems.append(f"{rel}: no .jsonl file of the same key beside it")
+        elif path.suffix != ".jsonl":
+            problems.append(f"{rel}: not a .jsonl or .meta.json file")
+    return problems
 
 
 def check_files(root: Path) -> None:
