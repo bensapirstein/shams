@@ -76,9 +76,10 @@ When a pull request touches `predictions/`, the workflow in
    release does not have;
 5. rebuilds `leaderboard/` and attaches it to the run for the reviewer.
 
-Each failure names the file and the line. The workflow runs from the pull
-request's own copy, so these checks catch mistakes, not a pull request that
-rewrites them: a maintainer reads every pull request in full before merging it.
+Each failure names the file, and the line where a line is at fault. The
+workflow runs from the pull request's own copy, so these checks catch mistakes,
+not a pull request that rewrites them: a maintainer reads every pull request in
+full before merging it.
 After the merge, the maintainer regenerates the scores and the board with
 `make submissions leaderboard` and commits `results/submissions/` and
 `leaderboard/`.
