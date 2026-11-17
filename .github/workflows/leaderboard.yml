@@ -17,11 +17,14 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      # Runs before anything from the pull request is installed or run. Every
+      # path of the pull request is checked, not only those under predictions/:
+      # a change to the code would otherwise be run by the steps below.
       - name: Only new files under predictions/submissions/
         run: |
           bad=$(git diff --name-status --no-renames \
-            "origin/${{ github.base_ref }}...HEAD" -- predictions |
-            awk '$1 != "A" || $2 !~ /^predictions\/submissions\//')
+            "origin/${{ github.base_ref }}...HEAD" |
+            awk -F '\t' '$1 != "A" || $2 !~ /^predictions\/submissions\//')
           if [ -n "$bad" ]; then
             echo "::error::A submission may only add files under predictions/submissions/:"
             echo "$bad"
