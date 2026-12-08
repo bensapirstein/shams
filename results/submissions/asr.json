@@ -1,0 +1,864 @@
+[
+  {
+    "task": "asr",
+    "model_key": "cohere-transcribe-2.0",
+    "n": 1300,
+    "normalization_tiers": [
+      "neutral",
+      "strict"
+    ],
+    "metrics": [
+      "wer",
+      "cer"
+    ],
+    "overall": {
+      "n": 1300,
+      "duration_min": 128.15,
+      "gender": {
+        "F": 585,
+        "M": 715
+      },
+      "neutral": {
+        "wer": {
+          "rate": 0.2664686127615603,
+          "counts": {
+            "substitutions": 3043,
+            "deletions": 367,
+            "insertions": 716,
+            "hits": 12074
+          }
+        },
+        "cer": {
+          "rate": 0.09385305859307198,
+          "counts": {
+            "substitutions": 2113,
+            "deletions": 1877,
+            "insertions": 3580,
+            "hits": 76668
+          }
+        }
+      },
+      "strict": {
+        "wer": {
+          "rate": 0.3088995091707569,
+          "counts": {
+            "substitutions": 3702,
+            "deletions": 366,
+            "insertions": 715,
+            "hits": 11416
+          }
+        },
+        "cer": {
+          "rate": 0.10605271640754792,
+          "counts": {
+            "substitutions": 3109,
+            "deletions": 1871,
+            "insertions": 3574,
+            "hits": 75678
+          }
+        }
+      }
+    },
+    "by": {
+      "subdialect": {
+        "Jordanian": {
+          "n": 305,
+          "duration_min": 25.55,
+          "gender": {
+            "F": 163,
+            "M": 142
+          },
+          "neutral": {
+            "wer": {
+              "rate": 0.18153167349511504,
+              "counts": {
+                "substitutions": 450,
+                "deletions": 47,
+                "insertions": 79,
+                "hits": 2676
+              }
+            },
+            "cer": {
+              "rate": 0.055262188382659956,
+              "counts": {
+                "substitutions": 241,
+                "deletions": 270,
+                "insertions": 389,
+                "hits": 15775
+              }
+            }
+          },
+          "strict": {
+            "wer": {
+              "rate": 0.22817522849038765,
+              "counts": {
+                "substitutions": 598,
+                "deletions": 47,
+                "insertions": 79,
+                "hits": 2528
+              }
+            },
+            "cer": {
+              "rate": 0.06668304064840967,
+              "counts": {
+                "substitutions": 433,
+                "deletions": 267,
+                "insertions": 386,
+                "hits": 15586
+              }
+            }
+          }
+        },
+        "Lebanese": {
+          "n": 316,
+          "duration_min": 29.07,
+          "gender": {
+            "F": 157,
+            "M": 159
+          },
+          "neutral": {
+            "wer": {
+              "rate": 0.3324459234608985,
+              "counts": {
+                "substitutions": 656,
+                "deletions": 48,
+                "insertions": 295,
+                "hits": 2301
+              }
+            },
+            "cer": {
+              "rate": 0.1548606811145511,
+              "counts": {
+                "substitutions": 624,
+                "deletions": 386,
+                "insertions": 1491,
+                "hits": 15140
+              }
+            }
+          },
+          "strict": {
+            "wer": {
+              "rate": 0.3833610648918469,
+              "counts": {
+                "substitutions": 809,
+                "deletions": 48,
+                "insertions": 295,
+                "hits": 2148
+              }
+            },
+            "cer": {
+              "rate": 0.1669969040247678,
+              "counts": {
+                "substitutions": 826,
+                "deletions": 383,
+                "insertions": 1488,
+                "hits": 14941
+              }
+            }
+          }
+        },
+        "Palestinian/Rural": {
+          "n": 234,
+          "duration_min": 21.79,
+          "gender": {
+            "F": 77,
+            "M": 157
+          },
+          "neutral": {
+            "wer": {
+              "rate": 0.3032708796443315,
+              "counts": {
+                "substitutions": 739,
+                "deletions": 141,
+                "insertions": 75,
+                "hits": 2269
+              }
+            },
+            "cer": {
+              "rate": 0.08779176501442434,
+              "counts": {
+                "substitutions": 456,
+                "deletions": 495,
+                "insertions": 388,
+                "hits": 14301
+              }
+            }
+          },
+          "strict": {
+            "wer": {
+              "rate": 0.32550015878056526,
+              "counts": {
+                "substitutions": 811,
+                "deletions": 140,
+                "insertions": 74,
+                "hits": 2198
+              }
+            },
+            "cer": {
+              "rate": 0.0949383687385261,
+              "counts": {
+                "substitutions": 569,
+                "deletions": 493,
+                "insertions": 386,
+                "hits": 14190
+              }
+            }
+          }
+        },
+        "Palestinian/Urban": {
+          "n": 230,
+          "duration_min": 25.04,
+          "gender": {
+            "F": 80,
+            "M": 150
+          },
+          "neutral": {
+            "wer": {
+              "rate": 0.23021128981393882,
+              "counts": {
+                "substitutions": 561,
+                "deletions": 53,
+                "insertions": 116,
+                "hits": 2557
+              }
+            },
+            "cer": {
+              "rate": 0.07468436962835635,
+              "counts": {
+                "substitutions": 369,
+                "deletions": 321,
+                "insertions": 570,
+                "hits": 16181
+              }
+            }
+          },
+          "strict": {
+            "wer": {
+              "rate": 0.2746767581204667,
+              "counts": {
+                "substitutions": 702,
+                "deletions": 53,
+                "insertions": 116,
+                "hits": 2416
+              }
+            },
+            "cer": {
+              "rate": 0.0884950506786794,
+              "counts": {
+                "substitutions": 596,
+                "deletions": 324,
+                "insertions": 573,
+                "hits": 15951
+              }
+            }
+          }
+        },
+        "Syrian": {
+          "n": 215,
+          "duration_min": 26.7,
+          "gender": {
+            "F": 108,
+            "M": 107
+          },
+          "neutral": {
+            "wer": {
+              "rate": 0.290020093770931,
+              "counts": {
+                "substitutions": 637,
+                "deletions": 78,
+                "insertions": 151,
+                "hits": 2271
+              }
+            },
+            "cer": {
+              "rate": 0.0975215851916268,
+              "counts": {
+                "substitutions": 423,
+                "deletions": 405,
+                "insertions": 742,
+                "hits": 15271
+              }
+            }
+          },
+          "strict": {
+            "wer": {
+              "rate": 0.33858004018754184,
+              "counts": {
+                "substitutions": 782,
+                "deletions": 78,
+                "insertions": 151,
+                "hits": 2126
+              }
+            },
+            "cer": {
+              "rate": 0.11367165662463508,
+              "counts": {
+                "substitutions": 685,
+                "deletions": 404,
+                "insertions": 741,
+                "hits": 15010
+              }
+            }
+          }
+        }
+      },
+      "source": {
+        "casablanca": {
+          "n": 393,
+          "duration_min": 34.23,
+          "gender": {
+            "F": 132,
+            "M": 261
+          },
+          "neutral": {
+            "wer": {
+              "rate": 0.2616111796136457,
+              "counts": {
+                "substitutions": 981,
+                "deletions": 186,
+                "insertions": 106,
+                "hits": 3699
+              }
+            },
+            "cer": {
+              "rate": 0.07423341347167742,
+              "counts": {
+                "substitutions": 571,
+                "deletions": 658,
+                "insertions": 531,
+                "hits": 22480
+              }
+            }
+          },
+          "strict": {
+            "wer": {
+              "rate": 0.28750513769009456,
+              "counts": {
+                "substitutions": 1109,
+                "deletions": 185,
+                "insertions": 105,
+                "hits": 3572
+              }
+            },
+            "cer": {
+              "rate": 0.08190982327386225,
+              "counts": {
+                "substitutions": 759,
+                "deletions": 655,
+                "insertions": 528,
+                "hits": 22295
+              }
+            }
+          }
+        },
+        "langmedia": {
+          "n": 907,
+          "duration_min": 93.92,
+          "gender": {
+            "F": 453,
+            "M": 454
+          },
+          "neutral": {
+            "wer": {
+              "rate": 0.26869466942927106,
+              "counts": {
+                "substitutions": 2062,
+                "deletions": 181,
+                "insertions": 610,
+                "hits": 8375
+              }
+            },
+            "cer": {
+              "rate": 0.10202110660415459,
+              "counts": {
+                "substitutions": 1542,
+                "deletions": 1219,
+                "insertions": 3049,
+                "hits": 54188
+              }
+            }
+          },
+          "strict": {
+            "wer": {
+              "rate": 0.31870408739875683,
+              "counts": {
+                "substitutions": 2593,
+                "deletions": 181,
+                "insertions": 610,
+                "hits": 7844
+              }
+            },
+            "cer": {
+              "rate": 0.11610388242111362,
+              "counts": {
+                "substitutions": 2350,
+                "deletions": 1216,
+                "insertions": 3046,
+                "hits": 53383
+              }
+            }
+          }
+        }
+      },
+      "gender": {
+        "F": {
+          "n": 585,
+          "duration_min": 58.34,
+          "gender": {
+            "F": 585
+          },
+          "neutral": {
+            "wer": {
+              "rate": 0.2855969331872946,
+              "counts": {
+                "substitutions": 1505,
+                "deletions": 177,
+                "insertions": 404,
+                "hits": 5622
+              }
+            },
+            "cer": {
+              "rate": 0.10766669309442639,
+              "counts": {
+                "substitutions": 1071,
+                "deletions": 835,
+                "insertions": 2168,
+                "hits": 35933
+              }
+            }
+          },
+          "strict": {
+            "wer": {
+              "rate": 0.33146221248630886,
+              "counts": {
+                "substitutions": 1842,
+                "deletions": 176,
+                "insertions": 403,
+                "hits": 5286
+              }
+            },
+            "cer": {
+              "rate": 0.12217553318005232,
+              "counts": {
+                "substitutions": 1618,
+                "deletions": 836,
+                "insertions": 2169,
+                "hits": 35385
+              }
+            }
+          }
+        },
+        "M": {
+          "n": 715,
+          "duration_min": 69.81,
+          "gender": {
+            "M": 715
+          },
+          "neutral": {
+            "wer": {
+              "rate": 0.24938875305623473,
+              "counts": {
+                "substitutions": 1538,
+                "deletions": 190,
+                "insertions": 312,
+                "hits": 6452
+              }
+            },
+            "cer": {
+              "rate": 0.08164599827179524,
+              "counts": {
+                "substitutions": 1042,
+                "deletions": 1042,
+                "insertions": 1412,
+                "hits": 40735
+              }
+            }
+          },
+          "strict": {
+            "wer": {
+              "rate": 0.2887530562347188,
+              "counts": {
+                "substitutions": 1860,
+                "deletions": 190,
+                "insertions": 312,
+                "hits": 6130
+              }
+            },
+            "cer": {
+              "rate": 0.09180503981877204,
+              "counts": {
+                "substitutions": 1491,
+                "deletions": 1035,
+                "insertions": 1405,
+                "hits": 40293
+              }
+            }
+          }
+        }
+      },
+      "subdialect_source": {
+        "Jordanian": {
+          "casablanca": {
+            "n": 137,
+            "duration_min": 10.51,
+            "gender": {
+              "F": 46,
+              "M": 91
+            },
+            "neutral": {
+              "wer": {
+                "rate": 0.1667815299793246,
+                "counts": {
+                  "substitutions": 191,
+                  "deletions": 27,
+                  "insertions": 24,
+                  "hits": 1233
+                }
+              },
+              "cer": {
+                "rate": 0.04369135975353592,
+                "counts": {
+                  "substitutions": 73,
+                  "deletions": 122,
+                  "insertions": 117,
+                  "hits": 6946
+                }
+              }
+            },
+            "strict": {
+              "wer": {
+                "rate": 0.20192970365265334,
+                "counts": {
+                  "substitutions": 242,
+                  "deletions": 27,
+                  "insertions": 24,
+                  "hits": 1182
+                }
+              },
+              "cer": {
+                "rate": 0.05237361714045652,
+                "counts": {
+                  "substitutions": 137,
+                  "deletions": 121,
+                  "insertions": 116,
+                  "hits": 6883
+                }
+              }
+            }
+          },
+          "langmedia": {
+            "n": 168,
+            "duration_min": 15.04,
+            "gender": {
+              "F": 117,
+              "M": 51
+            },
+            "neutral": {
+              "wer": {
+                "rate": 0.19396051103368175,
+                "counts": {
+                  "substitutions": 259,
+                  "deletions": 20,
+                  "insertions": 55,
+                  "hits": 1443
+                }
+              },
+              "cer": {
+                "rate": 0.06429743028977583,
+                "counts": {
+                  "substitutions": 168,
+                  "deletions": 148,
+                  "insertions": 272,
+                  "hits": 8829
+                }
+              }
+            },
+            "strict": {
+              "wer": {
+                "rate": 0.2502903600464576,
+                "counts": {
+                  "substitutions": 356,
+                  "deletions": 20,
+                  "insertions": 55,
+                  "hits": 1346
+                }
+              },
+              "cer": {
+                "rate": 0.07785675232367414,
+                "counts": {
+                  "substitutions": 296,
+                  "deletions": 146,
+                  "insertions": 270,
+                  "hits": 8703
+                }
+              }
+            }
+          }
+        },
+        "Lebanese": {
+          "langmedia": {
+            "n": 316,
+            "duration_min": 29.07,
+            "gender": {
+              "F": 157,
+              "M": 159
+            },
+            "neutral": {
+              "wer": {
+                "rate": 0.3324459234608985,
+                "counts": {
+                  "substitutions": 656,
+                  "deletions": 48,
+                  "insertions": 295,
+                  "hits": 2301
+                }
+              },
+              "cer": {
+                "rate": 0.1548606811145511,
+                "counts": {
+                  "substitutions": 624,
+                  "deletions": 386,
+                  "insertions": 1491,
+                  "hits": 15140
+                }
+              }
+            },
+            "strict": {
+              "wer": {
+                "rate": 0.3833610648918469,
+                "counts": {
+                  "substitutions": 809,
+                  "deletions": 48,
+                  "insertions": 295,
+                  "hits": 2148
+                }
+              },
+              "cer": {
+                "rate": 0.1669969040247678,
+                "counts": {
+                  "substitutions": 826,
+                  "deletions": 383,
+                  "insertions": 1488,
+                  "hits": 14941
+                }
+              }
+            }
+          }
+        },
+        "Palestinian/Rural": {
+          "casablanca": {
+            "n": 234,
+            "duration_min": 21.79,
+            "gender": {
+              "F": 77,
+              "M": 157
+            },
+            "neutral": {
+              "wer": {
+                "rate": 0.3032708796443315,
+                "counts": {
+                  "substitutions": 739,
+                  "deletions": 141,
+                  "insertions": 75,
+                  "hits": 2269
+                }
+              },
+              "cer": {
+                "rate": 0.08779176501442434,
+                "counts": {
+                  "substitutions": 456,
+                  "deletions": 495,
+                  "insertions": 388,
+                  "hits": 14301
+                }
+              }
+            },
+            "strict": {
+              "wer": {
+                "rate": 0.32550015878056526,
+                "counts": {
+                  "substitutions": 811,
+                  "deletions": 140,
+                  "insertions": 74,
+                  "hits": 2198
+                }
+              },
+              "cer": {
+                "rate": 0.0949383687385261,
+                "counts": {
+                  "substitutions": 569,
+                  "deletions": 493,
+                  "insertions": 386,
+                  "hits": 14190
+                }
+              }
+            }
+          }
+        },
+        "Palestinian/Urban": {
+          "casablanca": {
+            "n": 22,
+            "duration_min": 1.94,
+            "gender": {
+              "F": 9,
+              "M": 13
+            },
+            "neutral": {
+              "wer": {
+                "rate": 0.2857142857142857,
+                "counts": {
+                  "substitutions": 51,
+                  "deletions": 18,
+                  "insertions": 7,
+                  "hits": 197
+                }
+              },
+              "cer": {
+                "rate": 0.08282674772036475,
+                "counts": {
+                  "substitutions": 42,
+                  "deletions": 41,
+                  "insertions": 26,
+                  "hits": 1233
+                }
+              }
+            },
+            "strict": {
+              "wer": {
+                "rate": 0.30451127819548873,
+                "counts": {
+                  "substitutions": 56,
+                  "deletions": 18,
+                  "insertions": 7,
+                  "hits": 192
+                }
+              },
+              "cer": {
+                "rate": 0.0911854103343465,
+                "counts": {
+                  "substitutions": 53,
+                  "deletions": 41,
+                  "insertions": 26,
+                  "hits": 1222
+                }
+              }
+            }
+          },
+          "langmedia": {
+            "n": 208,
+            "duration_min": 23.1,
+            "gender": {
+              "F": 71,
+              "M": 137
+            },
+            "neutral": {
+              "wer": {
+                "rate": 0.22512908777969018,
+                "counts": {
+                  "substitutions": 510,
+                  "deletions": 35,
+                  "insertions": 109,
+                  "hits": 2360
+                }
+              },
+              "cer": {
+                "rate": 0.07399549983927997,
+                "counts": {
+                  "substitutions": 327,
+                  "deletions": 280,
+                  "insertions": 544,
+                  "hits": 14948
+                }
+              }
+            },
+            "strict": {
+              "wer": {
+                "rate": 0.2719449225473322,
+                "counts": {
+                  "substitutions": 646,
+                  "deletions": 35,
+                  "insertions": 109,
+                  "hits": 2224
+                }
+              },
+              "cer": {
+                "rate": 0.0882674381227901,
+                "counts": {
+                  "substitutions": 543,
+                  "deletions": 283,
+                  "insertions": 547,
+                  "hits": 14729
+                }
+              }
+            }
+          }
+        },
+        "Syrian": {
+          "langmedia": {
+            "n": 215,
+            "duration_min": 26.7,
+            "gender": {
+              "F": 108,
+              "M": 107
+            },
+            "neutral": {
+              "wer": {
+                "rate": 0.290020093770931,
+                "counts": {
+                  "substitutions": 637,
+                  "deletions": 78,
+                  "insertions": 151,
+                  "hits": 2271
+                }
+              },
+              "cer": {
+                "rate": 0.0975215851916268,
+                "counts": {
+                  "substitutions": 423,
+                  "deletions": 405,
+                  "insertions": 742,
+                  "hits": 15271
+                }
+              }
+            },
+            "strict": {
+              "wer": {
+                "rate": 0.33858004018754184,
+                "counts": {
+                  "substitutions": 782,
+                  "deletions": 78,
+                  "insertions": 151,
+                  "hits": 2126
+                }
+              },
+              "cer": {
+                "rate": 0.11367165662463508,
+                "counts": {
+                  "substitutions": 685,
+                  "deletions": 404,
+                  "insertions": 741,
+                  "hits": 15010
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "provenance": {
+      "model_key": "cohere-transcribe-2.0",
+      "file": "cohere-transcribe-2.0.jsonl",
+      "n_scored": 1300,
+      "n_released": 1300,
+      "missing_from_predictions": [],
+      "unknown_seg_ids": [],
+      "duplicate_seg_ids": [],
+      "frozen_reference_rows": 1300,
+      "frozen_reference_drift": 0,
+      "empty_hypotheses": 0,
+      "runaway_hypotheses": 1,
+      "skipped_empty": 0,
+      "dataset": "hub:shams-nlp/shams@f2715626f12ec17048fdad76e74101bb0fd31bb8:test"
+    }
+  }
+]

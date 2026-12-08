@@ -25,6 +25,63 @@
       ],
       "entries": [
         {
+          "model_key": "cohere-transcribe-2.0",
+          "system": "Cohere Transcribe 2",
+          "type": "Base zero-shot",
+          "url": "https://huggingface.co/CohereLabs/cohere-transcribe-2.0",
+          "note": "Evaluated with language=ar and transcript_mode=verbatim.",
+          "submitted": true,
+          "footnote": "",
+          "n": 1300,
+          "scores": {
+            "neutral": {
+              "wer": {
+                "overall": 0.2664686127615603,
+                "subdialect": {
+                  "Palestinian/Urban": 0.23021128981393882,
+                  "Palestinian/Rural": 0.3032708796443315,
+                  "Jordanian": 0.18153167349511504,
+                  "Lebanese": 0.3324459234608985,
+                  "Syrian": 0.290020093770931
+                }
+              },
+              "cer": {
+                "overall": 0.09385305859307198,
+                "subdialect": {
+                  "Palestinian/Urban": 0.07468436962835635,
+                  "Palestinian/Rural": 0.08779176501442434,
+                  "Jordanian": 0.055262188382659956,
+                  "Lebanese": 0.1548606811145511,
+                  "Syrian": 0.0975215851916268
+                }
+              }
+            },
+            "strict": {
+              "wer": {
+                "overall": 0.3088995091707569,
+                "subdialect": {
+                  "Palestinian/Urban": 0.2746767581204667,
+                  "Palestinian/Rural": 0.32550015878056526,
+                  "Jordanian": 0.22817522849038765,
+                  "Lebanese": 0.3833610648918469,
+                  "Syrian": 0.33858004018754184
+                }
+              },
+              "cer": {
+                "overall": 0.10605271640754792,
+                "subdialect": {
+                  "Palestinian/Urban": 0.0884950506786794,
+                  "Palestinian/Rural": 0.0949383687385261,
+                  "Jordanian": 0.06668304064840967,
+                  "Lebanese": 0.1669969040247678,
+                  "Syrian": 0.11367165662463508
+                }
+              }
+            }
+          },
+          "rank": 1
+        },
+        {
           "model_key": "gemini-asr",
           "system": "Gemini 3.5 Flash",
           "type": "Prompted zero-shot",
@@ -79,7 +136,7 @@
               }
             }
           },
-          "rank": 1
+          "rank": 2
         },
         {
           "model_key": "gpt-audio-asr",
@@ -136,7 +193,7 @@
               }
             }
           },
-          "rank": 2
+          "rank": 3
         },
         {
           "model_key": "cohere-transcribe-arabic",
@@ -193,7 +250,7 @@
               }
             }
           },
-          "rank": 3
+          "rank": 4
         },
         {
           "model_key": "seamless-m4t-v2-large-arz",
@@ -250,7 +307,7 @@
               }
             }
           },
-          "rank": 4
+          "rank": 5
         },
         {
           "model_key": "BYZÖ-whisper",
@@ -307,7 +364,7 @@
               }
             }
           },
-          "rank": 5
+          "rank": 6
         },
         {
           "model_key": "hebarab-whisper-levantine",
@@ -364,7 +421,7 @@
               }
             }
           },
-          "rank": 6
+          "rank": 7
         },
         {
           "model_key": "whisper-large-v3",
@@ -421,7 +478,7 @@
               }
             }
           },
-          "rank": 7
+          "rank": 8
         },
         {
           "model_key": "seamless-m4t-v2-large",
@@ -478,7 +535,7 @@
               }
             }
           },
-          "rank": 8
+          "rank": 9
         },
         {
           "model_key": "mms-1b-all",
@@ -535,7 +592,7 @@
               }
             }
           },
-          "rank": 9
+          "rank": 10
         }
       ]
     },

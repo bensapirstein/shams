@@ -38,16 +38,18 @@ code{font-size:.88em}
 <div class="wrap"><table>
 <thead><tr><th colspan="3"></th><th colspan="2">Overall</th><th colspan="5">WER by variety</th></tr><tr><th>#</th><th>System</th><th>Type</th><th>WER</th><th>CER</th><th>Pal./Urban</th><th>Pal./Rural</th><th>Jordanian</th><th>Lebanese</th><th>Syrian</th></tr></thead>
 <tbody>
-<tr><td>1</td><td><a href="https://ai.google.dev/gemini-api/docs/audio">Gemini 3.5 Flash</a></td><td>Prompted zero-shot</td><td class="main">27.6</td><td>9.6</td><td>26.5</td><td>32.0</td><td>21.0</td><td>27.2</td><td>31.5</td></tr>
-<tr><td>2</td><td><a href="https://platform.openai.com/docs/guides/audio">GPT-Audio</a></td><td>Prompted zero-shot</td><td class="main">34.9</td><td>14.4</td><td>35.9</td><td>41.2</td><td>28.7</td><td>34.0</td><td>34.5</td></tr>
-<tr><td>3</td><td><a href="https://huggingface.co/CohereLabs/cohere-transcribe-arabic-07-2026">Cohere Transcribe</a></td><td>Fine-tuned</td><td class="main">35.5</td><td>16.8</td><td>35.8</td><td>33.2</td><td>27.1</td><td>42.5</td><td>39.6</td></tr>
-<tr><td>4</td><td><a href="https://huggingface.co/facebook/seamless-m4t-v2-large">Seamless-Egyptian</a></td><td>Base zero-shot</td><td class="main">36.3</td><td>14.1</td><td>29.1</td><td>42.9</td><td>31.8</td><td>38.8</td><td>39.3</td></tr>
-<tr><td>5</td><td><a href="https://huggingface.co/Yusser/whisper-dialect-Mauritania_Algeria_Morocco_Yemen_UAE_Egypt_Palestine_Jordan-ft-first-stage">BYZÖ-Whisper</a></td><td>Fine-tuned</td><td class="main">37.8</td><td>11.9</td><td>39.2</td><td>20.3</td><td>34.4</td><td>50.2</td><td>45.8</td></tr>
-<tr><td>6</td><td><a href="https://huggingface.co/HebArabNlpProject/WhisperLevantine">Whisper-Levantine</a></td><td>Fine-tuned</td><td class="main">38.9</td><td>13.7</td><td>35.3</td><td>34.9</td><td>30.3</td><td>44.7</td><td>50.4</td></tr>
-<tr><td>7</td><td><a href="https://huggingface.co/openai/whisper-large-v3">Whisper v3</a></td><td>Base zero-shot</td><td class="main">39.3</td><td>20.6</td><td>29.5</td><td>45.4</td><td>39.5</td><td>45.7</td><td>36.9</td></tr>
-<tr><td>8</td><td><a href="https://huggingface.co/facebook/seamless-m4t-v2-large">Seamless-MSA</a></td><td>Base zero-shot</td><td class="main">40.4</td><td>17.8</td><td>31.9</td><td>47.6</td><td>34.7</td><td>44.3</td><td>43.9</td></tr>
-<tr><td>9</td><td><a href="https://huggingface.co/facebook/mms-1b-all">MMS-1B</a></td><td>Fine-tuned</td><td class="main">72.5</td><td>27.0</td><td>67.5</td><td>77.9</td><td>68.2</td><td>76.3</td><td>72.9</td></tr>
+<tr><td>1</td><td><a href="https://huggingface.co/CohereLabs/cohere-transcribe-2.0">Cohere Transcribe 2</a></td><td>Base zero-shot (submitted)</td><td class="main">26.6</td><td>9.4</td><td>23.0</td><td>30.3</td><td>18.2</td><td>33.2</td><td>29.0</td></tr>
+<tr><td>2</td><td><a href="https://ai.google.dev/gemini-api/docs/audio">Gemini 3.5 Flash</a></td><td>Prompted zero-shot</td><td class="main">27.6</td><td>9.6</td><td>26.5</td><td>32.0</td><td>21.0</td><td>27.2</td><td>31.5</td></tr>
+<tr><td>3</td><td><a href="https://platform.openai.com/docs/guides/audio">GPT-Audio</a></td><td>Prompted zero-shot</td><td class="main">34.9</td><td>14.4</td><td>35.9</td><td>41.2</td><td>28.7</td><td>34.0</td><td>34.5</td></tr>
+<tr><td>4</td><td><a href="https://huggingface.co/CohereLabs/cohere-transcribe-arabic-07-2026">Cohere Transcribe</a></td><td>Fine-tuned</td><td class="main">35.5</td><td>16.8</td><td>35.8</td><td>33.2</td><td>27.1</td><td>42.5</td><td>39.6</td></tr>
+<tr><td>5</td><td><a href="https://huggingface.co/facebook/seamless-m4t-v2-large">Seamless-Egyptian</a></td><td>Base zero-shot</td><td class="main">36.3</td><td>14.1</td><td>29.1</td><td>42.9</td><td>31.8</td><td>38.8</td><td>39.3</td></tr>
+<tr><td>6</td><td><a href="https://huggingface.co/Yusser/whisper-dialect-Mauritania_Algeria_Morocco_Yemen_UAE_Egypt_Palestine_Jordan-ft-first-stage">BYZÖ-Whisper</a></td><td>Fine-tuned</td><td class="main">37.8</td><td>11.9</td><td>39.2</td><td>20.3</td><td>34.4</td><td>50.2</td><td>45.8</td></tr>
+<tr><td>7</td><td><a href="https://huggingface.co/HebArabNlpProject/WhisperLevantine">Whisper-Levantine</a></td><td>Fine-tuned</td><td class="main">38.9</td><td>13.7</td><td>35.3</td><td>34.9</td><td>30.3</td><td>44.7</td><td>50.4</td></tr>
+<tr><td>8</td><td><a href="https://huggingface.co/openai/whisper-large-v3">Whisper v3</a></td><td>Base zero-shot</td><td class="main">39.3</td><td>20.6</td><td>29.5</td><td>45.4</td><td>39.5</td><td>45.7</td><td>36.9</td></tr>
+<tr><td>9</td><td><a href="https://huggingface.co/facebook/seamless-m4t-v2-large">Seamless-MSA</a></td><td>Base zero-shot</td><td class="main">40.4</td><td>17.8</td><td>31.9</td><td>47.6</td><td>34.7</td><td>44.3</td><td>43.9</td></tr>
+<tr><td>10</td><td><a href="https://huggingface.co/facebook/mms-1b-all">MMS-1B</a></td><td>Fine-tuned</td><td class="main">72.5</td><td>27.0</td><td>67.5</td><td>77.9</td><td>68.2</td><td>76.3</td><td>72.9</td></tr>
 </tbody></table></div>
+<ul class="notes"><li>Cohere Transcribe 2: Evaluated with language=ar and transcript_mode=verbatim.</li></ul>
 </section>
 <section id="diacritization">
 <h2>Diacritization</h2>
