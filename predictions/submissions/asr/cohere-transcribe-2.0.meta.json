@@ -1,0 +1,6 @@
+{
+  "name": "Cohere Transcribe 2",
+  "type": "base-zero-shot",
+  "url": "https://huggingface.co/CohereLabs/cohere-transcribe-2.0",
+  "note": "Evaluated with language=ar and transcript_mode=verbatim."
+}
